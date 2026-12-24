@@ -13,7 +13,16 @@ const check = (l, c) => {
 };
 const f2 = (d) => d.toFixed(2);
 
+// Rows the cleanup check watches. Counted before and after the run.
+async function countRows() {
+  return (
+    (await db.sharedExpense.count()) + (await db.expenseSplit.count()) +
+    (await db.expenseGroup.count()) + (await db.sharedExpenseActivity.count())
+  );
+}
+
 async function main() {
+  const baseline = await countRows();
   const mk = (n) =>
     db.user.create({
       data: { clerkUserId: `${tag}-${n}`, email: `${tag}-${n}@x.test`, name: n },
@@ -176,10 +185,9 @@ async function main() {
     check("rollback restored the splits", before === stillThere && stillThere > 0);
   } finally {
     await db.user.deleteMany({ where: { id: { in: ids } } });
-    const leftover =
-      (await db.sharedExpense.count()) + (await db.expenseSplit.count()) +
-      (await db.expenseGroup.count()) + (await db.sharedExpenseActivity.count());
-    check("all test rows cleaned up", leftover === 0);
+    // Compare with the counts before the run: the database also holds real rows.
+    const leftover = await countRows();
+    check("all test rows cleaned up", leftover === baseline);
     await db.$disconnect();
   }
 

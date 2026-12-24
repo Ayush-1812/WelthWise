@@ -28,7 +28,16 @@ const query = (filters, userId, extra = {}) =>
     ...extra,
   });
 
+// Rows the cleanup check watches. Counted before and after the run.
+async function countRows() {
+  return (
+    (await db.user.count({ where: { clerkUserId: { startsWith: tag } } })) +
+    (await db.sharedExpense.count()) + (await db.expenseGroup.count())
+  );
+}
+
 async function main() {
+  const baseline = await countRows();
   const mk = (n) =>
     db.user.create({
       data: { clerkUserId: `${tag}-${n}`, email: `${tag}-${n}@x.test`, name: n },
@@ -143,10 +152,9 @@ async function main() {
       (await query({ q: "coffee" }, a.id)).length === 0);
   } finally {
     await db.user.deleteMany({ where: { id: { in: [...ids, outsider.id] } } });
-    const leftover =
-      (await db.user.count({ where: { clerkUserId: { startsWith: tag } } })) +
-      (await db.sharedExpense.count()) + (await db.expenseGroup.count());
-    check("all test rows cleaned up", leftover === 0);
+    // Compare with the counts before the run: the database also holds real rows.
+    const leftover = await countRows();
+    check("all test rows cleaned up", leftover === baseline);
     await db.$disconnect();
   }
 
