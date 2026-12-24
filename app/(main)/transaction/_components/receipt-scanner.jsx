@@ -2,7 +2,6 @@
 
 import { useRef, useEffect } from "react";
 import { Camera, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import useFetch from "@/hooks/use-fetch";
 import { scanReceipt } from "@/actions/transaction";
@@ -45,7 +44,7 @@ useEffect(() => {
 
 
   return (
-    <div className="flex items-center gap-4">
+    <div>
       <input
         type="file"
         ref={fileInputRef}
@@ -57,25 +56,28 @@ useEffect(() => {
           if (file) handleReceiptScan(file);
         }}
       />
-      <Button
+      <button
         type="button"
-        variant="outline"
-        className="w-full h-10 bg-gradient-to-br from-orange-500 via-pink-500 to-purple-500 animate-gradient hover:opacity-90 transition-opacity text-white hover:text-white"
+        className="flex w-full cursor-pointer items-center gap-3 rounded-[12px] border-[1.5px] border-dashed border-brand/50 bg-brand-soft px-4 py-3.5 text-left transition-colors hover:border-brand disabled:cursor-not-allowed disabled:opacity-70"
         onClick={() => fileInputRef.current?.click()}
         disabled={scanReceiptLoading}
       >
-        {scanReceiptLoading ? (
-          <>
-            <Loader2 className="mr-2 animate-spin" />
-            <span>Scanning Receipt...</span>
-          </>
-        ) : (
-          <>
-            <Camera className="mr-2" />
-            <span>Scan Receipt with AI</span>
-          </>
-        )}
-      </Button>
+        <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-brand text-on-brand">
+          {scanReceiptLoading ? (
+            <Loader2 className="size-5 animate-spin" />
+          ) : (
+            <Camera className="size-5" />
+          )}
+        </span>
+        <span className="min-w-0">
+          <span className="block font-semibold text-brand-text">
+            {scanReceiptLoading ? "Scanning Receipt..." : "Scan Receipt with AI"}
+          </span>
+          <span className="block text-[12.5px] text-muted-foreground">
+            Snap or upload a receipt and the amount, date and category fill in for you.
+          </span>
+        </span>
+      </button>
     </div>
   );
 }

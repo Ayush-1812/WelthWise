@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
  
 
-export function BudgetProgress({ initialBudget, currentExpenses }) {
+export function BudgetProgress({ initialBudget, currentExpenses, accountName }) {
   const [isEditing, setIsEditing] = useState(false);
   const [newBudget, setNewBudget] = useState(
     initialBudget?.amount?.toString() || ""
@@ -67,80 +67,80 @@ export function BudgetProgress({ initialBudget, currentExpenses }) {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <div className="flex-1">
-          <CardTitle className="text-sm font-medium">
-            Monthly Budget (Default Account)
-          </CardTitle>
-          <div className="flex items-center gap-2 mt-1">
-            {isEditing ? (
-              <div className="flex items-center gap-2">
-                <Input
-                  type="number"
-                  value={newBudget}
-                  onChange={(e) => setNewBudget(e.target.value)}
-                  className="w-32"
-                  placeholder="Enter amount"
-                  autoFocus
-                  disabled={isLoading}
-                />
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={handleUpdateBudget}
-                  disabled={isLoading}
-                >
-                  <Check className="h-4 w-4 text-green-500" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={handleCancel}
-                  disabled={isLoading}
-                >
-                  <X className="h-4 w-4 text-red-500" />
-                </Button>
-              </div>
-            ) : (
-              <>
-                <CardDescription>
-                  {initialBudget
-                    ? `${formatMoney(currentExpenses)} of ${formatMoney(
-                        initialBudget.amount
-                      )} spent`
-                    : "No budget set"}
-                </CardDescription>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setIsEditing(true)}
-                  className="h-6 w-6"
-                >
-                  <Pencil className="h-3 w-3" />
-                </Button>
-              </>
-            )}
-          </div>
+      <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <CardTitle>Monthly budget</CardTitle>
+          <CardDescription>
+            {accountName ? `${accountName} (default account)` : "Default account"}
+          </CardDescription>
         </div>
+        {isEditing ? (
+          <div className="flex items-center gap-1.5">
+            <Input
+              type="number"
+              value={newBudget}
+              onChange={(e) => setNewBudget(e.target.value)}
+              className="h-8 w-36"
+              placeholder="Enter amount"
+              aria-label="Monthly budget amount"
+              autoFocus
+              disabled={isLoading}
+            />
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={handleUpdateBudget}
+              disabled={isLoading}
+              aria-label="Save budget"
+            >
+              <Check className="h-4 w-4 text-pos" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={handleCancel}
+              disabled={isLoading}
+              aria-label="Cancel"
+            >
+              <X className="h-4 w-4 text-neg" />
+            </Button>
+          </div>
+        ) : (
+          <Button variant="ghost" size="sm" onClick={() => setIsEditing(true)}>
+            <Pencil />
+            {initialBudget ? "Edit" : "Set budget"}
+          </Button>
+        )}
       </CardHeader>
       <CardContent>
-        {initialBudget && (
-          <div className="space-y-2">
+        {initialBudget ? (
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-[28px] font-bold tracking-[-0.03em]">
+                {formatMoney(currentExpenses)}
+              </span>
+              <span className="text-sm text-muted-foreground">
+                of {formatMoney(initialBudget.amount)} spent
+              </span>
+            </div>
             <Progress
+              className="mt-3"
               value={percentUsed}
               extraStyles={`${
                 // add to Progress component
                 percentUsed >= 90
-                  ? "bg-red-500"
+                  ? "bg-neg"
                   : percentUsed >= 75
-                    ? "bg-yellow-500"
-                    : "bg-green-500"
+                    ? "bg-warn"
+                    : "bg-brand"
               }`}
             />
-            <p className="text-xs text-muted-foreground text-right">
+            <p className="mt-2 text-[12.5px] text-muted-foreground">
               {percentUsed.toFixed(1)}% used
             </p>
           </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">No budget set</p>
         )}
       </CardContent>
     </Card>

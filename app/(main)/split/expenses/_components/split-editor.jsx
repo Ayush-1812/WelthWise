@@ -136,7 +136,7 @@ export function SplitEditor({
                   id={`participant-${user.id}`}
                   checked={selected}
                   onChange={() => onToggleParticipant(user.id)}
-                  className="h-4 w-4 shrink-0 accent-purple-600"
+                  className="h-4 w-4 shrink-0 accent-[var(--brand)]"
                 />
                 <label
                   htmlFor={`participant-${user.id}`}
@@ -147,7 +147,7 @@ export function SplitEditor({
                     <span className="block truncate text-sm font-medium">
                       {user.name || user.email}
                       {user.id === payerId && (
-                        <span className="ml-2 text-xs font-normal text-purple-600">
+                        <span className="ml-2 text-xs font-normal text-brand-text">
                           paid
                         </span>
                       )}
@@ -221,7 +221,7 @@ function SplitStatus({ error, splits, amount, participantCount }) {
 
   if (error) {
     return (
-      <p className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+      <p className="flex items-start gap-2 rounded-lg border border-neg/30 bg-neg-soft p-3 text-sm text-neg">
         <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
         {error}
       </p>
@@ -231,7 +231,7 @@ function SplitStatus({ error, splits, amount, participantCount }) {
   if (!splits) return null;
 
   return (
-    <p className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-700">
+    <p className="flex items-center gap-2 rounded-lg border border-pos/30 bg-pos-soft p-3 text-sm text-pos">
       <CheckCircle2 className="h-4 w-4 shrink-0" />
       Splits add up to {formatMoney(amount, currency)} across {participantCount}{" "}
       {participantCount === 1 ? "person" : "people"}.

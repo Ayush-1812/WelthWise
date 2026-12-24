@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { AlertTriangle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -23,31 +24,35 @@ export default function RouteError({ error, reset }) {
 
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-      <h1 className="gradient-title mb-4 text-5xl font-bold">
-        Something went wrong
-      </h1>
-      <p className="mb-2 max-w-md text-gray-600">
+      <span className="mb-4 grid size-[52px] place-items-center rounded-[14px] bg-warn-soft text-warn">
+        <AlertTriangle className="size-6" />
+      </span>
+      <h1 className="mb-1.5 text-[22px] font-bold">Something went wrong</h1>
+      <p className="mb-4 max-w-md text-muted-foreground">
         We could not load this page. This is usually a temporary problem
         reaching the database, and trying again often clears it.
       </p>
 
       {process.env.NODE_ENV !== "production" && error?.message && (
-        <pre className="mb-4 max-w-xl overflow-x-auto rounded-lg bg-gray-100 p-3 text-left font-mono text-xs text-gray-700">
+        <pre className="mb-4 max-w-xl overflow-x-auto rounded-lg bg-surface-2 p-3 text-left font-mono text-xs text-muted-foreground">
           {error.message}
         </pre>
       )}
 
       {error?.digest && (
-        <p className="mb-8 font-mono text-xs text-gray-400">
+        <p className="mb-8 font-mono text-xs text-faint">
           Reference: {error.digest}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button onClick={reset}>Try again</Button>
-        <Link href="/dashboard">
-          <Button variant="outline">Back to dashboard</Button>
-        </Link>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <Button variant="outline" asChild>
+          <Link href="/dashboard">Back to dashboard</Link>
+        </Button>
+        <Button onClick={reset}>
+          <RefreshCw />
+          Try again
+        </Button>
       </div>
     </div>
   );

@@ -61,7 +61,7 @@ export default async function SharedExpenseDetailPage({ params }) {
     <div className="mx-auto max-w-3xl space-y-6">
       <Link
         href="/split/expenses"
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
         All expenses
@@ -121,7 +121,7 @@ export default async function SharedExpenseDetailPage({ params }) {
           </dl>
 
           {expense.notes && (
-            <div className="mt-4 rounded-lg bg-muted/50 p-3">
+            <div className="mt-4 rounded-lg bg-surface-2 p-3">
               <p className="text-xs text-muted-foreground">Notes</p>
               <p className="text-sm">{expense.notes}</p>
             </div>
@@ -138,19 +138,19 @@ export default async function SharedExpenseDetailPage({ params }) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">
+          <CardTitle>
             Participants ({expense.splits.length})
           </CardTitle>
           <CardDescription>
             Individual shares. These add up to exactly the expense total.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent className="-mb-5 border-t p-0">
           <ul className="divide-y">
             {expense.splits.map((split) => (
               <li
                 key={split.id}
-                className="flex items-center justify-between gap-4 px-6 py-3"
+                className="flex items-center justify-between gap-4 px-5 py-3"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <FriendAvatar user={split.user} />
@@ -160,7 +160,7 @@ export default async function SharedExpenseDetailPage({ params }) {
                         ? "You"
                         : split.user?.name || split.user?.email}
                       {split.userId === expense.paidById && (
-                        <span className="ml-2 text-xs font-normal text-purple-600">
+                        <span className="ml-2 text-xs font-normal text-brand-text">
                           paid
                         </span>
                       )}
@@ -179,7 +179,7 @@ export default async function SharedExpenseDetailPage({ params }) {
                 </span>
               </li>
             ))}
-            <li className="flex items-center justify-between gap-4 bg-muted/40 px-6 py-3">
+            <li className="flex items-center justify-between gap-4 bg-surface-2 px-5 py-3">
               <span className="text-sm font-medium">Total</span>
               <span className="text-sm font-bold tabular-nums">
                 {formatMoney(expense.amount, expense.currency)}
@@ -191,7 +191,7 @@ export default async function SharedExpenseDetailPage({ params }) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">
+          <CardTitle>
             Who owes whom because of this
           </CardTitle>
           <CardDescription>

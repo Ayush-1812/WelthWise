@@ -8,19 +8,24 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
 } from "recharts";
+import { cn } from "@/lib/utils";
+import {
+  ChartLegend,
+  ChartTooltip,
+  axisProps,
+  gridProps,
+} from "@/components/chart-tooltip";
 import { format, subDays, startOfDay, endOfDay } from "date-fns";
 import { formatMoney, formatMoneyCompact } from "@/lib/format";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 const DATE_RANGES = {
   "7D": { label: "Last 7 Days", days: 7 },
@@ -76,91 +81,102 @@ export function AccountChart({ transactions }) {
     );
   }, [filteredData]);
 
+  const net = totals.income - totals.expense;
+
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-7">
-        <CardTitle className="text-base font-normal">
-          Transaction Overview
-        </CardTitle>
-        <Select defaultValue={dateRange} onValueChange={setDateRange}>
-          <SelectTrigger className="w-[140px]">
-            <SelectValue placeholder="Select range" />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(DATE_RANGES).map(([key, { label }]) => (
-              <SelectItem key={key} value={key}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
+        <div>
+          <CardTitle>Transaction overview</CardTitle>
+          <CardDescription>{DATE_RANGES[dateRange].label}</CardDescription>
+        </div>
+        <div
+          role="radiogroup"
+          aria-label="Date range"
+          className="flex flex-wrap gap-0.5 rounded-[10px] border bg-surface-2 p-[3px]"
+        >
+          {Object.entries(DATE_RANGES).map(([key, { label }]) => (
+            <button
+              key={key}
+              type="button"
+              role="radio"
+              aria-checked={dateRange === key}
+              title={label}
+              onClick={() => setDateRange(key)}
+              className={cn(
+                "cursor-pointer rounded-[7px] px-3 py-1 text-[13px]",
+                dateRange === key
+                  ? "bg-card font-semibold text-foreground shadow-sm"
+                  : "font-medium text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {key === "ALL" ? "All" : key}
+            </button>
+          ))}
+        </div>
       </CardHeader>
       <CardContent>
-        <div className="flex justify-around mb-6 text-sm">
-          <div className="text-center">
-            <p className="text-muted-foreground">Total Income</p>
-            <p className="text-lg font-bold text-green-500">
+        <div className="mb-6 grid grid-cols-3 gap-3">
+          <div className="rounded-[10px] bg-surface-2 px-4 py-3">
+            <p className="text-[12.5px] text-muted-foreground">Total income</p>
+            <p className="mt-0.5 text-base font-bold text-pos md:text-lg">
               {formatMoney(totals.income)}
             </p>
           </div>
-          <div className="text-center">
-            <p className="text-muted-foreground">Total Expenses</p>
-            <p className="text-lg font-bold text-red-500">
+          <div className="rounded-[10px] bg-surface-2 px-4 py-3">
+            <p className="text-[12.5px] text-muted-foreground">Total expenses</p>
+            <p className="mt-0.5 text-base font-bold text-neg md:text-lg">
               {formatMoney(totals.expense)}
             </p>
           </div>
-          <div className="text-center">
-            <p className="text-muted-foreground">Net</p>
+          <div className="rounded-[10px] bg-surface-2 px-4 py-3">
+            <p className="text-[12.5px] text-muted-foreground">Net</p>
             <p
-              className={`text-lg font-bold ${
-                totals.income - totals.expense >= 0
-                  ? "text-green-500"
-                  : "text-red-500"
+              className={`mt-0.5 text-base font-bold md:text-lg ${
+                net >= 0 ? "text-pos" : "text-neg"
               }`}
             >
-              {formatMoney(totals.income - totals.expense)}
+              {formatMoney(net)}
             </p>
           </div>
         </div>
-        <div className="h-[300px]">
+        <ChartLegend
+          items={[
+            { label: "Income", color: "var(--chart-income)" },
+            { label: "Expenses", color: "var(--chart-expense)" },
+          ]}
+        />
+        <div className="mt-3 h-[260px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={filteredData}
-              margin={{ top: 10, right: 10, left: 10, bottom: 0 }}
+              margin={{ top: 6, right: 4, left: 4, bottom: 0 }}
+              barGap={2}
             >
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis
-                dataKey="date"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-              />
+              <CartesianGrid {...gridProps} />
+              <XAxis dataKey="date" {...axisProps} />
               <YAxis
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
+                {...axisProps}
+                width={56}
                 tickFormatter={(value) => formatMoneyCompact(value)}
               />
               <Tooltip
-                formatter={(value) => [formatMoney(value), undefined]}
-                contentStyle={{
-                  backgroundColor: "hsl(var(--popover))",
-                  border: "1px solid hsl(var(--border))",
-                  borderRadius: "var(--radius)",
-                }}
+                content={<ChartTooltip />}
+                cursor={{ fill: "var(--accent)" }}
               />
-              <Legend />
               <Bar
                 dataKey="income"
                 name="Income"
-                fill="#22c55e"
+                fill="var(--chart-income)"
                 radius={[4, 4, 0, 0]}
+                maxBarSize={18}
               />
               <Bar
                 dataKey="expense"
-                name="Expense"
-                fill="#ef4444"
+                name="Expenses"
+                fill="var(--chart-expense)"
                 radius={[4, 4, 0, 0]}
+                maxBarSize={18}
               />
             </BarChart>
           </ResponsiveContainer>

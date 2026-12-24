@@ -15,6 +15,7 @@ import { getMyBalanceSummary } from "@/actions/split/balances";
 
 import { SPLIT_SECTIONS } from "../_components/split-sections";
 import { FriendAvatar } from "../friends/_components/friend-avatar";
+import { StatCard } from "@/components/stat-card";
 
 export default async function SplitOverviewPage() {
   const result = await getMyBalanceSummary();
@@ -32,25 +33,19 @@ export default async function SplitOverviewPage() {
       label: "You owe",
       value: totals.youOwe,
       hint: "Across all friends and groups",
-      className: totals.youOwe > 0 ? "text-red-600" : "text-muted-foreground",
+      tone: totals.youOwe > 0 ? "neg" : "muted",
     },
     {
       label: "Owed to you",
       value: totals.owedToYou,
       hint: "What others still need to pay back",
-      className:
-        totals.owedToYou > 0 ? "text-green-600" : "text-muted-foreground",
+      tone: totals.owedToYou > 0 ? "pos" : "muted",
     },
     {
       label: "Net balance",
       value: totals.net,
       hint: totals.net === 0 ? "You are all settled up" : "Owed to you minus what you owe",
-      className:
-        totals.net > 0
-          ? "text-green-600"
-          : totals.net < 0
-            ? "text-red-600"
-            : "text-muted-foreground",
+      tone: totals.net > 0 ? "pos" : totals.net < 0 ? "neg" : "muted",
     },
   ];
 
@@ -59,22 +54,16 @@ export default async function SplitOverviewPage() {
   );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-3">
-        {summary.map(({ label, value, hint, className }) => (
-          <Card key={label}>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-normal text-muted-foreground">
-                {label}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className={`text-3xl font-bold ${className}`}>
-                {formatMoney(Math.abs(value), currency)}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
-            </CardContent>
-          </Card>
+        {summary.map(({ label, value, hint, tone }) => (
+          <StatCard
+            key={label}
+            label={label}
+            value={formatMoney(Math.abs(value), currency)}
+            sub={hint}
+            tone={tone}
+          />
         ))}
       </div>
 
@@ -82,10 +71,10 @@ export default async function SplitOverviewPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle className="text-base">Who owes whom</CardTitle>
+              <CardTitle>Who owes whom</CardTitle>
               <Link
                 href="/split/balances"
-                className="text-sm text-muted-foreground hover:text-foreground"
+                className="text-[13px] font-semibold text-brand-text hover:underline"
               >
                 View all
               </Link>
@@ -114,7 +103,7 @@ export default async function SplitOverviewPage() {
                     </span>
                     <span
                       className={`shrink-0 text-sm font-medium ${
-                        netBalance > 0 ? "text-green-600" : "text-red-600"
+                        netBalance > 0 ? "text-pos" : "text-neg"
                       }`}
                     >
                       {netBalance > 0 ? "owes you " : "you owe "}
@@ -130,10 +119,10 @@ export default async function SplitOverviewPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle className="text-base">Active groups</CardTitle>
+              <CardTitle>Active groups</CardTitle>
               <Link
                 href="/split/groups"
-                className="text-sm text-muted-foreground hover:text-foreground"
+                className="text-[13px] font-semibold text-brand-text hover:underline"
               >
                 View all
               </Link>
@@ -146,12 +135,12 @@ export default async function SplitOverviewPage() {
                 <p className="text-sm text-muted-foreground">
                   No group balances yet.
                 </p>
-                <Link href="/split/expenses/new">
-                  <Button size="sm" variant="outline">
-                    <Plus className="mr-2 h-4 w-4" />
+                <Button size="sm" variant="outline" asChild>
+                  <Link href="/split/expenses/new">
+                    <Plus />
                     Add an expense
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             ) : (
               <ul className="divide-y">
@@ -159,17 +148,20 @@ export default async function SplitOverviewPage() {
                   <li key={group.id}>
                     <Link
                       href={`/split/groups/${group.id}`}
-                      className="flex items-center justify-between gap-3 py-2.5"
+                      className="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 hover:bg-accent"
                     >
                       <span className="flex min-w-0 items-center gap-2">
-                        <span aria-hidden="true" className="text-lg">
+                        <span
+                          aria-hidden="true"
+                          className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-surface-2 text-base"
+                        >
                           {group.icon || "🧾"}
                         </span>
                         <span className="truncate text-sm">{group.name}</span>
                       </span>
                       <span
                         className={`shrink-0 text-sm font-medium ${
-                          netBalance > 0 ? "text-green-600" : "text-red-600"
+                          netBalance > 0 ? "text-pos" : "text-neg"
                         }`}
                       >
                         {netBalance > 0 ? "+" : "-"}
@@ -184,17 +176,19 @@ export default async function SplitOverviewPage() {
         </Card>
       </div>
 
-      <div>
-        <h2 className="mb-4 text-lg font-semibold">Jump to a section</h2>
+      <div className="pt-4">
+        <h2 className="mb-3 text-base font-semibold">Jump to a section</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shortcuts.map(({ href, label, icon: Icon, description }) => (
             <Link key={href} href={href} className="group">
-              <Card className="h-full transition-shadow hover:shadow-md">
-                <CardHeader className="pb-2">
+              <Card className="h-full gap-3 transition-colors hover:border-border-strong">
+                <CardHeader>
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Icon className="h-5 w-5 text-purple-600" />
-                      <CardTitle className="text-base">{label}</CardTitle>
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid size-8 place-items-center rounded-[9px] bg-brand-soft">
+                        <Icon className="h-4 w-4 text-brand-text" />
+                      </span>
+                      <CardTitle>{label}</CardTitle>
                     </div>
                     <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
                   </div>

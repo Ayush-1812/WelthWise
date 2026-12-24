@@ -1,4 +1,4 @@
-import { BarLoader } from "react-spinners";
+import { PageLoading } from "@/components/layout/page-loading";
 
 /**
  * Shared fallback for every /split/* route.
@@ -7,9 +7,5 @@ import { BarLoader } from "react-spinners";
  * they are the slowest reads in the app and the ones that most need a skeleton.
  */
 export default function SplitLoading() {
-  return (
-    <div className="space-y-6">
-      <BarLoader width={"100%"} color="#9333ea" />
-    </div>
-  );
+  return <PageLoading label="Loading split expenses" />;
 }

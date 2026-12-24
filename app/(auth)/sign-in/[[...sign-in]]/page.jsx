@@ -1,7 +1,7 @@
-import { SignIn } from '@clerk/nextjs';
-import React from 'react'
+import React from "react";
+import { ThemedSignIn } from "@/components/auth/themed-clerk";
 
 const Page = () => {
-  return  <SignIn/> 
-}
+  return <ThemedSignIn />;
+};
 export default Page;

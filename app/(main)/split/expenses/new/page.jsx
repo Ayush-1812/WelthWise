@@ -16,13 +16,13 @@ export default async function NewSharedExpensePage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <Link
         href="/split/expenses"
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
         All expenses
       </Link>
 
-      <h2 className="text-2xl font-bold">Add a shared expense</h2>
+      <h1 className="page-title">Add a shared expense</h1>
 
       <ExpenseForm context={context} />
     </div>

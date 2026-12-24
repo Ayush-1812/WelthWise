@@ -16,6 +16,10 @@ export function FriendAvatar({ user, size = 36 }) {
     .map((part) => part[0]?.toUpperCase())
     .join("");
 
+  // A stable hue per person, so the same friend keeps the same colour.
+  let hue = 0;
+  for (const ch of label) hue = (hue * 31 + ch.charCodeAt(0)) % 360;
+
   if (user?.imageUrl) {
     return (
       <img
@@ -32,8 +36,13 @@ export function FriendAvatar({ user, size = 36 }) {
   return (
     <div
       aria-hidden="true"
-      className="flex shrink-0 items-center justify-center rounded-full bg-purple-100 text-sm font-medium text-purple-700"
-      style={{ width: size, height: size }}
+      className="avatar-tint flex shrink-0 items-center justify-center rounded-full font-bold"
+      style={{
+        width: size,
+        height: size,
+        fontSize: Math.max(9, Math.round(size * 0.36)),
+        "--h": hue,
+      }}
     >
       {initials || "?"}
     </div>

@@ -9,7 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatMoney } from "@/lib/format";
-import { categoryColor, categoryName } from "@/data/categories";
+import { categoryName } from "@/data/categories";
+import { CategoryTile } from "@/components/category-icon";
 import { getSharedExpenses } from "@/actions/split/expenses";
 import { hasActiveFilters } from "@/lib/split/filters";
 
@@ -92,12 +93,12 @@ export function ExpenseBrowser({ initial, options }) {
                 items.length === 1 ? "expense" : "expenses"
               }`}
         </p>
-        <Link href="/split/expenses/new">
-          <Button>
-            <Plus className="mr-2 h-4 w-4" />
+        <Button asChild>
+          <Link href="/split/expenses/new">
+            <Plus className="h-4 w-4" />
             Add expense
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       <ExpenseFilters
@@ -109,7 +110,7 @@ export function ExpenseBrowser({ initial, options }) {
       />
 
       {error && (
-        <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        <p className="rounded-lg border border-neg/30 bg-neg-soft p-3 text-sm text-neg">
           {error}
         </p>
       )}
@@ -117,7 +118,7 @@ export function ExpenseBrowser({ initial, options }) {
       {items.length === 0 && !loading ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center gap-3 py-16 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+            <div className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-surface-2">
               <Receipt className="h-6 w-6 text-muted-foreground" />
             </div>
             <div className="space-y-1">
@@ -137,7 +138,7 @@ export function ExpenseBrowser({ initial, options }) {
             ) : (
               <Link href="/split/expenses/new">
                 <Button variant="outline">
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus className="h-4 w-4" />
                   Add your first expense
                 </Button>
               </Link>
@@ -145,17 +146,18 @@ export function ExpenseBrowser({ initial, options }) {
           </CardContent>
         </Card>
       ) : (
-        <Card>
+        <Card className="gap-0 overflow-hidden py-0">
           <CardContent className="p-0">
             <ul className="divide-y">
               {items.map((expense) => (
                 <li key={expense.id}>
                   <Link
                     href={`/split/expenses/${expense.id}`}
-                    className="flex items-center justify-between gap-4 p-4 transition-colors hover:bg-muted/40"
+                    className="flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-accent"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-lg bg-muted text-xs">
+                      <CategoryTile category={expense.category} className="hidden sm:grid" />
+                      <div className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-[10px] bg-surface-2 text-xs sm:hidden">
                         <span className="font-semibold leading-none">
                           {format(new Date(expense.date), "dd")}
                         </span>
@@ -165,7 +167,7 @@ export function ExpenseBrowser({ initial, options }) {
                       </div>
                       <div className="min-w-0">
                         <p className="truncate font-medium">{expense.description}</p>
-                        <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+                        <p className="flex flex-wrap items-center gap-x-2 text-[12.5px] text-muted-foreground">
                           <span>
                             {expense.paidByMe
                               ? "You paid"
@@ -180,27 +182,25 @@ export function ExpenseBrowser({ initial, options }) {
                               </span>
                             </>
                           )}
+                          <span aria-hidden="true" className="hidden sm:inline">·</span>
+                          <span className="hidden sm:inline">
+                            {format(new Date(expense.date), "d MMM")}
+                          </span>
                         </p>
                       </div>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-3">
-                      <Badge
-                        variant="secondary"
-                        className="hidden sm:inline-flex"
-                        style={{
-                          backgroundColor: `${categoryColor(expense.category)}20`,
-                        }}
-                      >
+                      <Badge variant="muted" className="hidden md:inline-flex">
                         {categoryName(expense.category)}
                       </Badge>
                       <div className="text-right">
                         <p
                           className={
                             expense.myImpact > 0
-                              ? "font-semibold text-green-600"
+                              ? "font-semibold text-pos"
                               : expense.myImpact < 0
-                                ? "font-semibold text-red-600"
+                                ? "font-semibold text-neg"
                                 : "font-semibold text-muted-foreground"
                           }
                         >
@@ -231,7 +231,7 @@ export function ExpenseBrowser({ initial, options }) {
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      <Loader2 className="h-4 w-4 animate-spin" />
                       Loading...
                     </>
                   ) : (

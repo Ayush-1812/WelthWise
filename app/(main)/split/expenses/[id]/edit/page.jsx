@@ -71,13 +71,13 @@ export default async function EditSharedExpensePage({ params }) {
     <div className="mx-auto max-w-3xl space-y-6">
       <Link
         href={`/split/expenses/${id}`}
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to expense
       </Link>
 
-      <h2 className="text-2xl font-bold">Edit expense</h2>
+      <h1 className="page-title">Edit expense</h1>
 
       <ExpenseForm context={context} initial={initial} />
     </div>

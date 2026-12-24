@@ -91,7 +91,7 @@ function InviteRow({ invite, canManage }) {
         <Input readOnly value={invite.url} className="font-mono text-xs" />
         <Button size="icon" variant="outline" onClick={copy} title="Copy link">
           {copied ? (
-            <Check className="h-4 w-4 text-green-600" />
+            <Check className="h-4 w-4 text-pos" />
           ) : (
             <Copy className="h-4 w-4" />
           )}
@@ -109,7 +109,7 @@ function InviteRow({ invite, canManage }) {
           <Button
             size="sm"
             variant="ghost"
-            className="h-7 text-xs text-red-600 hover:text-red-700"
+            className="h-7 text-xs text-neg hover:text-neg"
             onClick={() => runRevoke(invite.id)}
             disabled={loading}
           >
@@ -154,8 +154,8 @@ export function InviteLink({ groupId, invites = [], canManage }) {
     <Card>
       <CardHeader>
         <div className="flex items-center gap-2">
-          <Link2 className="h-4 w-4 text-purple-600" />
-          <CardTitle className="text-base">Invite by link</CardTitle>
+          <Link2 className="h-4 w-4 text-brand-text" />
+          <CardTitle>Invite by link</CardTitle>
         </div>
         <CardDescription>
           Anyone with the link can join this group and see its expenses and
@@ -190,9 +190,9 @@ export function InviteLink({ groupId, invites = [], canManage }) {
               disabled={loading}
             >
               {loading ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Link2 className="mr-2 h-4 w-4" />
+                <Link2 className="h-4 w-4" />
               )}
               Create link
             </Button>

@@ -1,10 +1,6 @@
-import { BarLoader } from "react-spinners";
+import { PageLoading } from "@/components/layout/page-loading";
 
 /** Fallback while the account, its transactions and its chart data load. */
 export default function AccountLoading() {
-  return (
-    <div className="space-y-8 px-5 py-6">
-      <BarLoader width={"100%"} color="#9333ea" />
-    </div>
-  );
+  return <PageLoading label="Loading account" />;
 }

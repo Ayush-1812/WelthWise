@@ -22,13 +22,6 @@ export default async function SplitSettingsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-lg font-semibold">Settings</h2>
-        <p className="text-sm text-muted-foreground">
-          Defaults for currency, split method and reminders.
-        </p>
-      </div>
-
       <SplitSettingsForm settings={result.data} />
     </div>
   );

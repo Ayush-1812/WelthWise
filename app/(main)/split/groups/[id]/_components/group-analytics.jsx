@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { formatMoney } from "@/lib/format";
-import { categoryColor, categoryName } from "@/data/categories";
+import { categoryName } from "@/data/categories";
 
 import { FriendAvatar } from "../../../friends/_components/friend-avatar";
 
@@ -28,8 +28,8 @@ export function GroupAnalytics({ data, myUserId }) {
     <Card>
       <CardHeader>
         <div className="flex items-center gap-2">
-          <ChartNoAxesCombined className="h-4 w-4 text-purple-600" />
-          <CardTitle className="text-base">Group spending</CardTitle>
+          <ChartNoAxesCombined className="h-4 w-4 text-brand-text" />
+          <CardTitle>Group spending</CardTitle>
         </div>
         <CardDescription>
           {formatMoney(data.totalSpending, data.currency)} across{" "}
@@ -41,7 +41,7 @@ export function GroupAnalytics({ data, myUserId }) {
 
       <CardContent className="space-y-6">
         {data.availableCurrencies.length > 1 && (
-          <p className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+          <p className="flex items-start gap-2 rounded-lg border border-warn-border bg-warn-soft p-3 text-sm text-warn">
             <Info className="mt-0.5 h-4 w-4 shrink-0" />
             This group spans {data.availableCurrencies.join(", ")}. Showing{" "}
             {data.currency} only.
@@ -66,9 +66,9 @@ export function GroupAnalytics({ data, myUserId }) {
                     {formatMoney(row.amount, data.currency)}
                   </span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-muted">
+                <div className="h-2 overflow-hidden rounded-full bg-grid">
                   <div
-                    className="h-full rounded-full bg-purple-500"
+                    className="h-full rounded-full bg-brand"
                     style={{ width: `${Math.max(2, (row.amount / maxMember) * 100)}%` }}
                   />
                 </div>
@@ -91,12 +91,11 @@ export function GroupAnalytics({ data, myUserId }) {
                     {formatMoney(row.amount, data.currency)}
                   </span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-muted">
+                <div className="h-2 overflow-hidden rounded-full bg-grid">
                   <div
-                    className="h-full rounded-full"
+                    className="h-full rounded-full bg-brand"
                     style={{
                       width: `${Math.max(2, (row.amount / maxCategory) * 100)}%`,
-                      backgroundColor: categoryColor(row.category),
                     }}
                   />
                 </div>

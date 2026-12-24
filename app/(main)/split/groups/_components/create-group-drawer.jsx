@@ -11,6 +11,7 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerHeader,
+  DrawerDescription,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
@@ -71,11 +72,12 @@ export function CreateGroupDrawer({ friends = [], children }) {
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Create a group</DrawerTitle>
+          <DrawerDescription>For a trip, your flat, or anything you split regularly.</DrawerDescription>
         </DrawerHeader>
-        <div className="max-h-[70vh] overflow-y-auto px-4 pb-4">
+        <div className="px-5 pb-5">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <label htmlFor="group-name" className="text-sm font-medium">
+              <label htmlFor="group-name" className="text-[13px] font-medium text-text-2">
                 Group name
               </label>
               <Input
@@ -89,7 +91,7 @@ export function CreateGroupDrawer({ friends = [], children }) {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="group-description" className="text-sm font-medium">
+              <label htmlFor="group-description" className="text-[13px] font-medium text-text-2">
                 Description <span className="text-muted-foreground">(optional)</span>
               </label>
               <Input
@@ -102,7 +104,7 @@ export function CreateGroupDrawer({ friends = [], children }) {
             </div>
 
             <div className="space-y-2">
-              <span className="text-sm font-medium">Icon</span>
+              <span className="text-[13px] font-medium text-text-2">Icon</span>
               <div className="flex flex-wrap gap-2">
                 {GROUP_ICON_PRESETS.map((preset) => (
                   <button
@@ -114,8 +116,8 @@ export function CreateGroupDrawer({ friends = [], children }) {
                     className={cn(
                       "flex h-10 w-10 items-center justify-center rounded-lg border text-xl transition-colors",
                       icon === preset
-                        ? "border-purple-600 bg-purple-50"
-                        : "hover:bg-muted"
+                        ? "border-brand bg-brand-soft"
+                        : "hover:bg-accent"
                     )}
                   >
                     {preset}
@@ -125,7 +127,7 @@ export function CreateGroupDrawer({ friends = [], children }) {
             </div>
 
             <div className="space-y-2">
-              <span className="text-sm font-medium">
+              <span className="text-[13px] font-medium text-text-2">
                 Members{" "}
                 <span className="text-muted-foreground">
                   ({selected.length} selected)
@@ -153,7 +155,7 @@ export function CreateGroupDrawer({ friends = [], children }) {
                           aria-pressed={isSelected}
                           className={cn(
                             "flex w-full items-center justify-between gap-3 rounded-md p-2 text-left transition-colors",
-                            isSelected ? "bg-purple-50" : "hover:bg-muted"
+                            isSelected ? "bg-brand-soft" : "hover:bg-accent"
                           )}
                         >
                           <span className="flex min-w-0 items-center gap-2">
@@ -168,7 +170,7 @@ export function CreateGroupDrawer({ friends = [], children }) {
                             </span>
                           </span>
                           {isSelected && (
-                            <Check className="h-4 w-4 shrink-0 text-purple-600" />
+                            <Check className="h-4 w-4 shrink-0 text-brand-text" />
                           )}
                         </button>
                       </li>
@@ -178,7 +180,7 @@ export function CreateGroupDrawer({ friends = [], children }) {
               )}
             </div>
 
-            <div className="flex gap-4 pt-2">
+            <div className="flex gap-2 border-t pt-4">
               <DrawerClose asChild>
                 <Button type="button" variant="outline" className="flex-1">
                   Cancel
@@ -191,12 +193,12 @@ export function CreateGroupDrawer({ friends = [], children }) {
               >
                 {loading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                     Creating...
                   </>
                 ) : (
                   <>
-                    <Plus className="mr-2 h-4 w-4" />
+                    <Plus className="h-4 w-4" />
                     Create group
                   </>
                 )}

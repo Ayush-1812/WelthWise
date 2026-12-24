@@ -42,14 +42,14 @@ export default async function BalanceDetailPage({ params }) {
     <div className="space-y-6">
       <Link
         href="/split/balances"
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
         All balances
       </Link>
 
       <Card>
-        <CardContent className="flex flex-wrap items-center justify-between gap-4 pt-6">
+        <CardContent className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
             <FriendAvatar user={other} size={48} />
             <div className="min-w-0">
@@ -69,7 +69,7 @@ export default async function BalanceDetailPage({ params }) {
                 <>
                   <p
                     className={`text-2xl font-bold ${
-                      netBalance > 0 ? "text-green-600" : "text-red-600"
+                      netBalance > 0 ? "text-pos" : "text-neg"
                     }`}
                   >
                     {formatMoney(Math.abs(netBalance), currency)}
@@ -87,7 +87,7 @@ export default async function BalanceDetailPage({ params }) {
                 initialUserId={other.id}
               >
                 <Button>
-                  <HandCoins className="mr-2 h-4 w-4" />
+                  <HandCoins className="h-4 w-4" />
                   Settle up
                 </Button>
               </SettleUpDrawer>
@@ -98,7 +98,7 @@ export default async function BalanceDetailPage({ params }) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">What makes up this balance</CardTitle>
+          <CardTitle>What makes up this balance</CardTitle>
           <CardDescription>
             {rows.length} {rows.length === 1 ? "entry" : "entries"}
             {reconciles
@@ -106,7 +106,7 @@ export default async function BalanceDetailPage({ params }) {
               : " — warning: these do not reconcile with the balance above."}
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent className="-mb-5 border-t p-0">
           {rows.length === 0 ? (
             <p className="py-10 text-center text-sm text-muted-foreground">
               You have no shared expenses with {name} yet.
@@ -116,16 +116,16 @@ export default async function BalanceDetailPage({ params }) {
               {rows.map((row) => (
                 <li
                   key={`${row.kind}-${row.id}`}
-                  className="flex items-center justify-between gap-4 px-6 py-3"
+                  className="flex items-center justify-between gap-4 px-5 py-3"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                        row.kind === "SETTLEMENT" ? "bg-blue-50" : "bg-muted"
+                        row.kind === "SETTLEMENT" ? "bg-brand-soft" : "bg-muted"
                       }`}
                     >
                       {row.kind === "SETTLEMENT" ? (
-                        <HandCoins className="h-4 w-4 text-blue-600" />
+                        <HandCoins className="h-4 w-4 text-brand-text" />
                       ) : (
                         <Receipt className="h-4 w-4 text-muted-foreground" />
                       )}
@@ -166,7 +166,7 @@ export default async function BalanceDetailPage({ params }) {
 
                   <span
                     className={`shrink-0 text-sm font-semibold tabular-nums ${
-                      row.contribution > 0 ? "text-green-600" : "text-red-600"
+                      row.contribution > 0 ? "text-pos" : "text-neg"
                     }`}
                   >
                     {row.contribution > 0 ? "+" : "-"}
@@ -175,14 +175,14 @@ export default async function BalanceDetailPage({ params }) {
                 </li>
               ))}
 
-              <li className="flex items-center justify-between gap-4 bg-muted/40 px-6 py-3">
+              <li className="flex items-center justify-between gap-4 bg-surface-2 px-5 py-3">
                 <span className="text-sm font-medium">Total</span>
                 <span
                   className={`text-sm font-bold tabular-nums ${
                     netBalance > 0
-                      ? "text-green-600"
+                      ? "text-pos"
                       : netBalance < 0
-                        ? "text-red-600"
+                        ? "text-neg"
                         : "text-muted-foreground"
                   }`}
                 >

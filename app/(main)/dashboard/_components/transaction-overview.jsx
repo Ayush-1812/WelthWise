@@ -1,16 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import {
-  PieChart,
-  Pie,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-  Legend,
-} from "recharts";
+import Link from "next/link";
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { format } from "date-fns";
-import { ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import {
   Select,
@@ -19,19 +13,53 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { CategoryTile } from "@/components/category-icon";
+import { categoryName } from "@/data/categories";
 import { cn } from "@/lib/utils";
 import { formatMoney } from "@/lib/format";
 
-const COLORS = [
-  "#FF6B6B",
-  "#4ECDC4",
-  "#45B7D1",
-  "#96CEB4",
-  "#FFEEAD",
-  "#D4A5A5",
-  "#9FA8DA",
+// Validated categorical slots (light and dark values live in globals.css).
+// The largest five categories take a slot each, in order; the rest share
+// "Other" in gray so no hue is ever generated or reused.
+const SLOTS = [
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-3)",
+  "var(--chart-4)",
+  "var(--chart-5)",
 ];
+const MAX_SLICES = SLOTS.length;
+
+function toSlices(data) {
+  const sorted = [...data].sort((a, b) => b.value - a.value);
+  if (sorted.length <= MAX_SLICES + 1) {
+    return sorted.map((d, i) => ({ ...d, color: SLOTS[i] ?? "var(--chart-other)" }));
+  }
+  const top = sorted.slice(0, MAX_SLICES).map((d, i) => ({ ...d, color: SLOTS[i] }));
+  const rest = sorted.slice(MAX_SLICES).reduce((acc, d) => acc + d.value, 0);
+  return [...top, { name: "other", label: "Other", value: rest, color: "var(--chart-other)" }];
+}
+
+function SliceTooltip({ active, payload }) {
+  if (!active || !payload?.length) return null;
+  const slice = payload[0].payload;
+  return (
+    <div className="rounded-lg border bg-popover px-3 py-2 text-xs shadow-pop">
+      <div className="flex items-center gap-2">
+        <i className="size-2.5 rounded-[3px]" style={{ background: slice.color }} />
+        <span className="font-medium">{slice.label ?? categoryName(slice.name)}</span>
+      </div>
+      <div className="mt-1 font-semibold">{formatMoney(slice.value)}</div>
+    </div>
+  );
+}
 
 export function DashboardOverview({ accounts, transactions }) {
   const [selectedAccountId, setSelectedAccountId] = useState(
@@ -77,19 +105,21 @@ export function DashboardOverview({ accounts, transactions }) {
     })
   );
 
+  const slices = toSlices(pieChartData);
+  const totalSpent = slices.reduce((acc, d) => acc + d.value, 0);
+  const selectedAccount = accounts.find((a) => a.id === selectedAccountId);
+
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {/* Recent Transactions Card */}
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-          <CardTitle className="text-base font-normal">
-            Recent Transactions
-          </CardTitle>
+      <Card className="gap-0 pb-0">
+        <CardHeader className="flex flex-row items-center justify-between gap-3 pb-3">
+          <CardTitle>Recent transactions</CardTitle>
           <Select
             value={selectedAccountId}
             onValueChange={setSelectedAccountId}
           >
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger size="sm" className="w-[160px]">
               <SelectValue placeholder="Select account" />
             </SelectTrigger>
             <SelectContent>
@@ -101,95 +131,115 @@ export function DashboardOverview({ accounts, transactions }) {
             </SelectContent>
           </Select>
         </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {recentTransactions.length === 0 ? (
-              <p className="text-center text-muted-foreground py-4">
-                No recent transactions
-              </p>
-            ) : (
-              recentTransactions.map((transaction) => (
-                <div
+        <div className="flex-1">
+          {recentTransactions.length === 0 ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">
+              No recent transactions
+            </p>
+          ) : (
+            <ul>
+              {recentTransactions.map((transaction) => (
+                <li
                   key={transaction.id}
-                  className="flex items-center justify-between"
+                  className="flex items-center gap-3 border-t px-5 py-[11px]"
                 >
-                  <div className="space-y-1">
-                    <p className="text-sm font-medium leading-none">
+                  <CategoryTile category={transaction.category} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">
                       {transaction.description || "Untitled Transaction"}
                     </p>
-                    <p className="text-sm text-muted-foreground">
-                      {format(new Date(transaction.date), "PP")}
+                    <p className="truncate text-[12.5px] text-muted-foreground">
+                      {categoryName(transaction.category)} ·{" "}
+                      {format(new Date(transaction.date), "d MMM")}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <div
-                      className={cn(
-                        "flex items-center",
-                        transaction.type === "EXPENSE"
-                          ? "text-red-500"
-                          : "text-green-500"
-                      )}
-                    >
-                      {transaction.type === "EXPENSE" ? (
-                        <ArrowDownRight className="mr-1 h-4 w-4" />
-                      ) : (
-                        <ArrowUpRight className="mr-1 h-4 w-4" />
-                      )}
-                      {formatMoney(transaction.amount)}
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
+                  <span
+                    className={cn(
+                      "shrink-0 text-sm font-semibold",
+                      transaction.type === "EXPENSE" ? "text-foreground" : "text-pos"
+                    )}
+                  >
+                    {transaction.type === "EXPENSE" ? "−" : "+"}
+                    {formatMoney(transaction.amount)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {selectedAccountId && (
+          <div className="border-t px-5 py-3">
+            <Link
+              href={`/account/${selectedAccountId}`}
+              className="inline-flex items-center gap-1 text-[13px] font-semibold text-brand-text hover:underline"
+            >
+              View all transactions
+              <ArrowRight className="size-3.5" />
+            </Link>
           </div>
-        </CardContent>
+        )}
       </Card>
 
       {/* Expense Breakdown Card */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-normal">
-            Monthly Expense Breakdown
-          </CardTitle>
+          <CardTitle>Spending this month</CardTitle>
+          <CardDescription>
+            By category{selectedAccount ? ` · ${selectedAccount.name}` : ""}
+          </CardDescription>
         </CardHeader>
-        <CardContent className="p-0 pb-5">
-          {pieChartData.length === 0 ? (
-            <p className="text-center text-muted-foreground py-4">
+        <CardContent>
+          {slices.length === 0 ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">
               No expenses this month
             </p>
           ) : (
-            <div className="h-[300px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={pieChartData}
-                    cx="50%"
-                    cy="50%"
-                    outerRadius={80}
-                    fill="#8884d8"
-                    dataKey="value"
-                    label={({ name, value }) =>
-                      `${name}: ${formatMoney(value)}`
-                    }
-                  >
-                    {pieChartData.map((entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={COLORS[index % COLORS.length]}
-                      />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    formatter={(value) => formatMoney(value)}
-                    contentStyle={{
-                      backgroundColor: "hsl(var(--popover))",
-                      border: "1px solid hsl(var(--border))",
-                      borderRadius: "var(--radius)",
-                    }}
-                  />
-                  <Legend />
-                </PieChart>
-              </ResponsiveContainer>
+            <div className="flex flex-col items-stretch gap-6 sm:flex-row sm:items-center">
+              <div className="relative mx-auto size-[180px] shrink-0">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={slices}
+                      dataKey="value"
+                      innerRadius={60}
+                      outerRadius={88}
+                      startAngle={90}
+                      endAngle={-270}
+                      stroke="var(--card)"
+                      strokeWidth={2}
+                      isAnimationActive={false}
+                    >
+                      {slices.map((slice) => (
+                        <Cell key={slice.name} fill={slice.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip content={<SliceTooltip />} />
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
+                  <div>
+                    <div className="text-[11.5px] text-muted-foreground">Spent</div>
+                    <div className="text-base font-bold">{formatMoney(totalSpent)}</div>
+                  </div>
+                </div>
+              </div>
+              <ul className="flex flex-1 flex-col gap-2.5 text-[13px]">
+                {slices.map((slice) => (
+                  <li key={slice.name} className="flex items-center gap-2">
+                    <i
+                      className="size-[9px] shrink-0 rounded-[3px]"
+                      style={{ background: slice.color }}
+                    />
+                    <span className="min-w-0 flex-1 truncate">
+                      {slice.label ?? categoryName(slice.name)}
+                    </span>
+                    <b className="font-semibold">{formatMoney(slice.value)}</b>
+                    <em className="w-10 text-right not-italic text-muted-foreground">
+                      {totalSpent > 0 ? Math.round((slice.value / totalSpent) * 100) : 0}%
+                    </em>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </CardContent>

@@ -1,111 +1,68 @@
 import {
   BarChart3,
-  Receipt,
-  PieChart,
-  CreditCard,
-  Globe,
-  Zap,
+  Repeat,
+  PiggyBank,
+  ScanLine,
+  Users,
+  Wallet,
 } from "lucide-react";
 
-// Stats Data
-export const statsData = [
-  {
-    value: "50K+",
-    label: "Active Users",
-  },
-  {
-    value: "₹2B+",
-    label: "Transactions Tracked",
-  },
-  {
-    value: "99.9%",
-    label: "Uptime",
-  },
-  {
-    value: "4.9/5",
-    label: "User Rating",
-  },
-];
-
-// Features Data
+// Each feature names its icon tint by chart slot so the landing page uses the
+// same validated palette as the app's charts.
 export const featuresData = [
   {
-    icon: <BarChart3 className="h-8 w-8 text-blue-600" />,
-    title: "Advanced Analytics",
+    icon: BarChart3,
+    tint: "var(--chart-1)",
+    title: "Clear analytics",
     description:
-      "Get detailed insights into your spending patterns with AI-powered analytics",
+      "See income, spending and categories at a glance, month by month.",
   },
   {
-    icon: <Receipt className="h-8 w-8 text-blue-600" />,
-    title: "Smart Receipt Scanner",
+    icon: ScanLine,
+    tint: "var(--brand)",
+    title: "Smart receipt scanner",
+    description: "Snap a receipt and AI fills in the amount, date and category.",
+  },
+  {
+    icon: PiggyBank,
+    tint: "var(--chart-4)",
+    title: "Budget alerts",
+    description: "Set a monthly budget and get an email before you go over.",
+  },
+  {
+    icon: Wallet,
+    tint: "var(--chart-3)",
+    title: "Every account",
+    description: "Savings and current accounts, each with its own history.",
+  },
+  {
+    icon: Users,
+    tint: "var(--chart-5)",
+    title: "Split with friends",
     description:
-      "Extract data automatically from receipts using advanced AI technology",
+      "Six ways to split, debt simplification, and settle-up in one tap.",
   },
   {
-    icon: <PieChart className="h-8 w-8 text-blue-600" />,
-    title: "Budget Planning",
-    description: "Create and manage budgets with intelligent recommendations",
-  },
-  {
-    icon: <CreditCard className="h-8 w-8 text-blue-600" />,
-    title: "Multi-Account Support",
-    description: "Manage multiple accounts and credit cards in one place",
-  },
-  {
-    icon: <Globe className="h-8 w-8 text-blue-600" />,
-    title: "Multi-Currency",
-    description: "Support for multiple currencies with real-time conversion",
-  },
-  {
-    icon: <Zap className="h-8 w-8 text-blue-600" />,
-    title: "Automated Insights",
-    description: "Get automated financial insights and recommendations",
+    icon: Repeat,
+    tint: "var(--chart-2)",
+    title: "Recurring & reports",
+    description:
+      "Bills repeat automatically and a monthly report lands in your inbox.",
   },
 ];
 
-// How It Works Data
 export const howItWorksData = [
   {
-    icon: <CreditCard className="h-8 w-8 text-blue-600" />,
-    title: "1. Create Your Account",
+    title: "Create your account",
+    description: "Sign up in seconds and add your first bank account.",
+  },
+  {
+    title: "Track your spending",
+    description: "Add transactions by hand or scan receipts with AI.",
+  },
+  {
+    title: "Get insights",
     description:
-      "Get started in minutes with our simple and secure sign-up process",
-  },
-  {
-    icon: <BarChart3 className="h-8 w-8 text-blue-600" />,
-    title: "2. Track Your Spending",
-    description:
-      "Automatically categorize and track your transactions in real-time",
-  },
-  {
-    icon: <PieChart className="h-8 w-8 text-blue-600" />,
-    title: "3. Get Insights",
-    description:
-      "Receive AI-powered insights and recommendations to optimize your finances",
-  },
-];
-
-// Testimonials Data
-export const testimonialsData = [
-  {
-    name: "Sarah Johnson",
-    role: "Small Business Owner",
-    image: "https://randomuser.me/api/portraits/women/75.jpg",
-    quote:
-      "Welth has transformed how I manage my business finances. The AI insights have helped me identify cost-saving opportunities I never knew existed.",
-  },
-  {
-    name: "Michael Chen",
-    role: "Freelancer",
-    image: "https://randomuser.me/api/portraits/men/75.jpg",
-    quote:
-      "The receipt scanning feature saves me hours each month. Now I can focus on my work instead of manual data entry and expense tracking.",
-  },
-  {
-    name: "Emily Rodriguez",
-    role: "Financial Advisor",
-    image: "https://randomuser.me/api/portraits/women/74.jpg",
-    quote:
-      "I recommend Welth to all my clients. The multi-currency support and detailed analytics make it perfect for international investors.",
+      "Watch your budget, review reports, and settle up with friends.",
   },
 ];

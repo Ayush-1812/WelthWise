@@ -50,7 +50,7 @@ export default async function SplitSettlementsPage() {
         </p>
         <SettleUpDrawer targets={targets} myUserId={myUserId}>
           <Button disabled={outstandingCount === 0}>
-            <HandCoins className="mr-2 h-4 w-4" />
+            <HandCoins className="h-4 w-4" />
             Settle up
           </Button>
         </SettleUpDrawer>
@@ -59,18 +59,18 @@ export default async function SplitSettlementsPage() {
       {targets.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Outstanding</CardTitle>
+            <CardTitle>Outstanding</CardTitle>
             <CardDescription>
               Amounts are derived from the ledger, so they always reflect every
               expense and payment so far.
             </CardDescription>
           </CardHeader>
-          <CardContent className="p-0">
+          <CardContent className="-mb-5 border-t p-0">
             <ul className="divide-y">
               {targets.map((t) => (
                 <li
                   key={t.user.id}
-                  className="flex items-center justify-between gap-4 px-6 py-3"
+                  className="flex items-center justify-between gap-4 px-5 py-3"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <FriendAvatar user={t.user} />
@@ -86,7 +86,7 @@ export default async function SplitSettlementsPage() {
                   <span className="flex shrink-0 items-center gap-3">
                     <span
                       className={`text-sm font-semibold ${
-                        t.iPay ? "text-red-600" : "text-green-600"
+                        t.iPay ? "text-neg" : "text-pos"
                       }`}
                     >
                       {formatMoney(t.outstanding, currency)}
@@ -110,7 +110,7 @@ export default async function SplitSettlementsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">
+          <CardTitle>
             Payment history {settlements.length > 0 && `(${settlements.length})`}
           </CardTitle>
           <CardDescription>
@@ -118,10 +118,10 @@ export default async function SplitSettlementsPage() {
             as income or expense.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent className="-mb-5 border-t p-0">
           {settlements.length === 0 ? (
             <div className="flex flex-col items-center gap-3 py-14 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+              <div className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-surface-2">
                 <HandCoins className="h-6 w-6 text-muted-foreground" />
               </div>
               <div className="space-y-1">
@@ -141,7 +141,7 @@ export default async function SplitSettlementsPage() {
                 return (
                   <li
                     key={s.id}
-                    className="flex items-center justify-between gap-4 px-6 py-3"
+                    className="flex items-center justify-between gap-4 px-5 py-3"
                   >
                     <span className="flex min-w-0 items-center gap-3">
                       <FriendAvatar user={counterparty} />
@@ -169,7 +169,7 @@ export default async function SplitSettlementsPage() {
                       </Badge>
                       <span
                         className={`text-sm font-semibold ${
-                          s.sentByMe ? "text-red-600" : "text-green-600"
+                          s.sentByMe ? "text-neg" : "text-pos"
                         }`}
                       >
                         {formatMoney(s.amount, s.currency)}

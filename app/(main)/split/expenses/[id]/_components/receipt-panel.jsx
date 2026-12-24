@@ -106,9 +106,9 @@ export function ReceiptPanel({ expenseId, hasReceipt, canEdit, storageConfigured
         <>
           <Button size="sm" variant="outline" onClick={handleView} disabled={busy}>
             {opening ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <ExternalLink className="mr-2 h-4 w-4" />
+              <ExternalLink className="h-4 w-4" />
             )}
             View receipt
           </Button>
@@ -121,9 +121,9 @@ export function ReceiptPanel({ expenseId, hasReceipt, canEdit, storageConfigured
                 disabled={busy}
               >
                 {uploading ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <Paperclip className="mr-2 h-4 w-4" />
+                  <Paperclip className="h-4 w-4" />
                 )}
                 Replace
               </Button>
@@ -135,9 +135,9 @@ export function ReceiptPanel({ expenseId, hasReceipt, canEdit, storageConfigured
                 disabled={busy}
               >
                 {removing ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <Trash2 className="mr-2 h-4 w-4" />
+                  <Trash2 className="h-4 w-4" />
                 )}
                 Remove
               </Button>
@@ -153,9 +153,9 @@ export function ReceiptPanel({ expenseId, hasReceipt, canEdit, storageConfigured
             disabled={busy}
           >
             {uploading ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <Paperclip className="mr-2 h-4 w-4" />
+              <Paperclip className="h-4 w-4" />
             )}
             Attach receipt
           </Button>

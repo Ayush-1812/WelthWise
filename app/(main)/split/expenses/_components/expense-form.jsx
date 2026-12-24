@@ -225,11 +225,11 @@ export function ExpenseForm({ context, initial = null }) {
     <form onSubmit={handleSubmit} className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Expense details</CardTitle>
+          <CardTitle>Expense details</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <label htmlFor="description" className="text-sm font-medium">
+            <label htmlFor="description" className="text-[13px] font-medium text-text-2">
               Description
             </label>
             <Input
@@ -244,7 +244,7 @@ export function ExpenseForm({ context, initial = null }) {
 
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <label htmlFor="amount" className="text-sm font-medium">
+              <label htmlFor="amount" className="text-[13px] font-medium text-text-2">
                 Amount
               </label>
               <div className="flex gap-2">
@@ -280,7 +280,7 @@ export function ExpenseForm({ context, initial = null }) {
             </div>
 
             <div className="space-y-2">
-              <span className="text-sm font-medium">Split with</span>
+              <span className="text-[13px] font-medium text-text-2">Split with</span>
               <Select value={contextKey} onValueChange={applyContext} disabled={isEdit}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Choose a group or friend" />
@@ -303,7 +303,7 @@ export function ExpenseForm({ context, initial = null }) {
 
           <div className="grid gap-4 md:grid-cols-3">
             <div className="space-y-2">
-              <span className="text-sm font-medium">Paid by</span>
+              <span className="text-[13px] font-medium text-text-2">Paid by</span>
               <Select value={paidById} onValueChange={setPaidById}>
                 <SelectTrigger className="w-full">
                   <SelectValue />
@@ -319,7 +319,7 @@ export function ExpenseForm({ context, initial = null }) {
             </div>
 
             <div className="space-y-2">
-              <span className="text-sm font-medium">Category</span>
+              <span className="text-[13px] font-medium text-text-2">Category</span>
               <Select value={category} onValueChange={setCategory}>
                 <SelectTrigger className="w-full">
                   <SelectValue />
@@ -335,13 +335,13 @@ export function ExpenseForm({ context, initial = null }) {
             </div>
 
             <div className="space-y-2">
-              <span className="text-sm font-medium">Date</span>
+              <span className="text-[13px] font-medium text-text-2">Date</span>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
                     type="button"
                     variant="outline"
-                    className="w-full pl-3 text-left font-normal"
+                    className="w-full justify-start pl-3 text-left font-normal"
                   >
                     {format(date, "PP")}
                     <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
@@ -361,7 +361,7 @@ export function ExpenseForm({ context, initial = null }) {
 
           {paidById === me.id && accounts.length > 0 && (
             <div className="space-y-2">
-              <span className="text-sm font-medium">
+              <span className="text-[13px] font-medium text-text-2">
                 Record cash outflow in{" "}
                 <span className="text-muted-foreground">(optional)</span>
               </span>
@@ -388,7 +388,7 @@ export function ExpenseForm({ context, initial = null }) {
           )}
 
           <div className="space-y-2">
-            <label htmlFor="notes" className="text-sm font-medium">
+            <label htmlFor="notes" className="text-[13px] font-medium text-text-2">
               Notes <span className="text-muted-foreground">(optional)</span>
             </label>
             <Input
@@ -405,7 +405,7 @@ export function ExpenseForm({ context, initial = null }) {
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-base">Split</CardTitle>
+            <CardTitle>Split</CardTitle>
             <Select
               value={method}
               onValueChange={(m) => {
@@ -449,7 +449,7 @@ export function ExpenseForm({ context, initial = null }) {
         <p
           className={cn(
             "text-sm",
-            readiness.ok ? "text-muted-foreground" : "text-red-600"
+            readiness.ok ? "text-muted-foreground" : "text-neg"
           )}
         >
           {readiness.ok ? "Ready to save" : readiness.reason}
@@ -457,12 +457,12 @@ export function ExpenseForm({ context, initial = null }) {
         <Button type="submit" disabled={loading || !readiness.ok}>
           {loading ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
               Saving...
             </>
           ) : (
             <>
-              <Save className="mr-2 h-4 w-4" />
+              <Save className="h-4 w-4" />
               {isEdit ? "Save changes" : "Save expense"}
             </>
           )}

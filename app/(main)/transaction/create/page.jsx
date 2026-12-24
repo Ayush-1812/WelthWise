@@ -2,6 +2,7 @@ import { getUserAccounts } from "@/actions/dashboard";
 import { selectableCategories } from "@/data/categories";
 import { AddTransactionForm } from "../_components/transaction-form";
 import { getTransaction } from "@/actions/transaction";
+import { PageHeader } from "@/components/layout/page-header";
 
 export default async function AddTransactionPage({ searchParams }) {
   const accounts = await getUserAccounts();
@@ -15,10 +16,16 @@ export default async function AddTransactionPage({ searchParams }) {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-5">
-      <div className="flex justify-center md:justify-normal mb-8">
-        <h1 className="text-5xl gradient-title ">Add Transaction</h1>
-      </div>
+    <div className="mx-auto max-w-3xl">
+      <PageHeader
+        back={{ href: "/dashboard", label: "Back to dashboard" }}
+        title={editId ? "Edit transaction" : "Add transaction"}
+        description={
+          editId
+            ? "Change the details of this transaction."
+            : "Record income or an expense against one of your accounts."
+        }
+      />
       <AddTransactionForm
         accounts={accounts}
         categories={selectableCategories}

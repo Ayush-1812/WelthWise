@@ -30,15 +30,15 @@ export default function GlobalError({ error, reset }) {
           justifyContent: "center",
           fontFamily:
             "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-          background: "#fff",
-          color: "#111827",
+          background: "#f6f7f9",
+          color: "#0f172a",
         }}
       >
         <div style={{ maxWidth: "32rem", padding: "1.5rem", textAlign: "center" }}>
           <h1 style={{ fontSize: "1.875rem", fontWeight: 700, marginBottom: "0.75rem" }}>
             WealthWise is unavailable
           </h1>
-          <p style={{ color: "#4b5563", lineHeight: 1.6, marginBottom: "1.5rem" }}>
+          <p style={{ color: "#64748b", lineHeight: 1.6, marginBottom: "1.5rem" }}>
             The application could not start. This usually means the database is
             unreachable or a required environment variable is missing.
           </p>
@@ -47,7 +47,7 @@ export default function GlobalError({ error, reset }) {
               style={{
                 fontFamily: "ui-monospace, monospace",
                 fontSize: "0.75rem",
-                color: "#9ca3af",
+                color: "#94a3b8",
                 marginBottom: "1.5rem",
               }}
             >
@@ -57,13 +57,13 @@ export default function GlobalError({ error, reset }) {
           <button
             onClick={reset}
             style={{
-              background: "#9333ea",
+              background: "#0f172a",
               color: "#fff",
               border: "none",
-              borderRadius: "0.5rem",
+              borderRadius: "9px",
               padding: "0.625rem 1.25rem",
               fontSize: "0.875rem",
-              fontWeight: 500,
+              fontWeight: 600,
               cursor: "pointer",
             }}
           >

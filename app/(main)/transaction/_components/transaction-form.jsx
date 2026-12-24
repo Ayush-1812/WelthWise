@@ -137,34 +137,53 @@ export function AddTransactionForm({
   );
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="space-y-5 rounded-lg border bg-card p-5 shadow-card md:p-6"
+    >
       {/* Receipt Scanner - Only show in create mode */}
       {!editMode && <ReceiptScanner onScanComplete={handleScanComplete} />}
 
       {/* Type */}
       <div className="space-y-2">
-        <label className="text-sm font-medium">Type</label>
-        <Select
-          onValueChange={(value) => setValue("type", value)}
-          defaultValue={type}
+        <span id="tx-type-label" className="text-[13px] font-medium text-text-2">
+          Type
+        </span>
+        <div
+          role="radiogroup"
+          aria-labelledby="tx-type-label"
+          className="flex gap-0.5 rounded-[10px] border bg-surface-2 p-[3px]"
         >
-          <SelectTrigger>
-            <SelectValue placeholder="Select type" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="EXPENSE">Expense</SelectItem>
-            <SelectItem value="INCOME">Income</SelectItem>
-          </SelectContent>
-        </Select>
+          {[
+            ["EXPENSE", "Expense"],
+            ["INCOME", "Income"],
+          ].map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              role="radio"
+              aria-checked={type === value}
+              onClick={() => setValue("type", value)}
+              className={cn(
+                "flex-1 cursor-pointer rounded-[7px] py-1.5 text-[13px]",
+                type === value
+                  ? "bg-card font-semibold text-foreground shadow-sm"
+                  : "font-medium text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         {errors.type && (
-          <p className="text-sm text-red-500">{errors.type.message}</p>
+          <p className="text-sm text-neg">{errors.type.message}</p>
         )}
       </div>
 
       {/* Amount and Account */}
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2">
-          <label className="text-sm font-medium">Amount</label>
+          <label className="text-[13px] font-medium text-text-2">Amount</label>
           <Input
             type="number"
             step="0.01"
@@ -172,12 +191,12 @@ export function AddTransactionForm({
             {...register("amount")}
           />
           {errors.amount && (
-            <p className="text-sm text-red-500">{errors.amount.message}</p>
+            <p className="text-sm text-neg">{errors.amount.message}</p>
           )}
         </div>
 
         <div className="space-y-2 w-full">
-          <label className="text-sm font-medium">Account</label>
+          <label className="text-[13px] font-medium text-text-2">Account</label>
           <Select
             onValueChange={(value) => setValue("accountId", value)}
             defaultValue={getValues("accountId")}
@@ -202,14 +221,14 @@ export function AddTransactionForm({
             </SelectContent>
           </Select>
           {errors.accountId && (
-            <p className="text-sm text-red-500">{errors.accountId.message}</p>
+            <p className="text-sm text-neg">{errors.accountId.message}</p>
           )}
         </div>
       </div>
 
       {/* Category */}
       <div className="space-y-2">
-        <label className="text-sm font-medium">Category</label>
+        <label className="text-[13px] font-medium text-text-2">Category</label>
         <Select
           onValueChange={(value) => setValue("category", value)}
           defaultValue={getValues("category")}
@@ -226,19 +245,19 @@ export function AddTransactionForm({
           </SelectContent>
         </Select>
         {errors.category && (
-          <p className="text-sm text-red-500">{errors.category.message}</p>
+          <p className="text-sm text-neg">{errors.category.message}</p>
         )}
       </div>
 
       {/* Date */}
       <div className="space-y-2">
-        <label className="text-sm font-medium">Date</label>
+        <label className="text-[13px] font-medium text-text-2">Date</label>
         <Popover>
           <PopoverTrigger asChild>
             <Button
               variant="outline"
               className={cn(
-                "w-full pl-3 text-left font-normal",
+                "w-full justify-start pl-3 text-left font-normal",
                 !date && "text-muted-foreground"
               )}
             >
@@ -259,24 +278,24 @@ export function AddTransactionForm({
           </PopoverContent>
         </Popover>
         {errors.date && (
-          <p className="text-sm text-red-500">{errors.date.message}</p>
+          <p className="text-sm text-neg">{errors.date.message}</p>
         )}
       </div>
 
       {/* Description */}
       <div className="space-y-2">
-        <label className="text-sm font-medium">Description</label>
+        <label className="text-[13px] font-medium text-text-2">Description</label>
         <Input placeholder="Enter description" {...register("description")} />
         {errors.description && (
-          <p className="text-sm text-red-500">{errors.description.message}</p>
+          <p className="text-sm text-neg">{errors.description.message}</p>
         )}
       </div>
 
       {/* Recurring Toggle */}
-      <div className="flex flex-row items-center justify-between rounded-lg border p-4">
+      <div className="flex flex-row items-center justify-between gap-4 rounded-[10px] border px-4 py-3.5">
         <div className="space-y-0.5">
-          <label className="text-base font-medium">Recurring Transaction</label>
-          <div className="text-sm text-muted-foreground">
+          <label className="block text-sm font-semibold">Recurring Transaction</label>
+          <div className="text-[12.5px] text-muted-foreground">
             Set up a recurring schedule for this transaction
           </div>
         </div>
@@ -289,7 +308,7 @@ export function AddTransactionForm({
       {/* Recurring Interval */}
       {isRecurring && (
         <div className="space-y-2">
-          <label className="text-sm font-medium">Recurring Interval</label>
+          <label className="text-[13px] font-medium text-text-2">Recurring Interval</label>
           <Select
             onValueChange={(value) => setValue("recurringInterval", value)}
             defaultValue={getValues("recurringInterval")}
@@ -305,7 +324,7 @@ export function AddTransactionForm({
             </SelectContent>
           </Select>
           {errors.recurringInterval && (
-            <p className="text-sm text-red-500">
+            <p className="text-sm text-neg">
               {errors.recurringInterval.message}
             </p>
           )}
@@ -313,20 +332,18 @@ export function AddTransactionForm({
       )}
 
       {/* Actions */}
-      <div className="flex gap-4 w-full">
+      <div className="flex w-full flex-col-reverse gap-2 border-t pt-5 sm:flex-row sm:justify-end">
         <Button
           type="button"
           variant="outline"
-          className="w-89"
-          
           onClick={() => router.back()}
         >
           Cancel
         </Button>
-        <Button type="submit" className="w-89"  disabled={transactionLoading}>
+        <Button type="submit" disabled={transactionLoading}>
           {transactionLoading ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
               {editMode ? "Updating..." : "Creating..."}
             </>
           ) : editMode ? (

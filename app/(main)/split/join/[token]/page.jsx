@@ -41,8 +41,8 @@ export default async function JoinGroupPage({ params }) {
     <div className="mx-auto max-w-md py-10">
       <Card>
         <CardContent className="flex flex-col items-center gap-4 py-10 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-purple-100 text-2xl">
-            {group.icon || <UsersRound className="h-6 w-6 text-purple-600" />}
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-2xl">
+            {group.icon || <UsersRound className="h-6 w-6 text-brand-text" />}
           </div>
 
           <div className="space-y-1">

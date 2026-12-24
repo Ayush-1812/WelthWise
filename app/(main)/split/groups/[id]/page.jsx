@@ -49,40 +49,46 @@ export default async function GroupDetailPage({ params }) {
   const invites = invitesResult.success ? invitesResult.data : [];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <GroupHeader group={group} />
 
-      <GroupMembers group={group} friends={friends} />
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0 space-y-4">
+          <SimplifyDebts data={simplification} />
 
-      <InviteLink
-        groupId={group.id}
-        invites={invites}
-        canManage={group.myRole === "OWNER" || group.myRole === "ADMIN"}
-      />
+          <GroupAnalytics data={analytics} myUserId={group.myUserId} />
 
-      <SimplifyDebts data={simplification} />
+          <ActivityFeed groupId={id} initial={activity} />
+        </div>
 
-      <GroupAnalytics data={analytics} myUserId={group.myUserId} />
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="border-dashed">
-          <CardContent className="flex flex-col items-center gap-2 py-10 text-center">
-            <Receipt className="h-6 w-6 text-muted-foreground" />
-            <p className="font-medium">
-              {group.expenseCount === 0
-                ? "No expenses yet"
-                : `${group.expenseCount} expenses`}
-            </p>
-            <Link href={`/split/expenses/new`}>
-              <Button size="sm" variant="outline">
-                <Plus className="mr-2 h-4 w-4" />
-                Add an expense
+        <div className="min-w-0 space-y-4">
+          <Card className="border-dashed shadow-none">
+            <CardContent className="flex flex-col items-center gap-2 py-4 text-center">
+              <span className="grid size-10 place-items-center rounded-[10px] bg-surface-2">
+                <Receipt className="h-5 w-5 text-muted-foreground" />
+              </span>
+              <p className="font-medium">
+                {group.expenseCount === 0
+                  ? "No expenses yet"
+                  : `${group.expenseCount} expenses`}
+              </p>
+              <Button size="sm" variant="outline" asChild>
+                <Link href={`/split/expenses/new`}>
+                  <Plus className="h-4 w-4" />
+                  Add an expense
+                </Link>
               </Button>
-            </Link>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
 
-        <ActivityFeed groupId={id} initial={activity} />
+          <GroupMembers group={group} friends={friends} />
+
+          <InviteLink
+            groupId={group.id}
+            invites={invites}
+            canManage={group.myRole === "OWNER" || group.myRole === "ADMIN"}
+          />
+        </div>
       </div>
     </div>
   );

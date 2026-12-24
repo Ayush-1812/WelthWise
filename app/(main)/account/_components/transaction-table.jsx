@@ -50,7 +50,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { formatMoney } from "@/lib/format";
-import { categoryColor, categoryName } from "@/data/categories";
+import { categoryName } from "@/data/categories";
+import { CategoryTile } from "@/components/category-icon";
 import { bulkDeleteTransactions } from "@/actions/account";
 import useFetch from "@/hooks/use-fetch";
 import { BarLoader } from "react-spinners";
@@ -206,14 +207,22 @@ export function TransactionTable({ transactions }) {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="overflow-hidden rounded-lg border bg-card shadow-card">
       {deleteLoading && (
-        <BarLoader className="mt-4" width={"100%"} color="#9333ea" />
+        <BarLoader width={"100%"} color="var(--brand)" />
       )}
+      <div className="flex flex-wrap items-start justify-between gap-2 px-5 pt-[18px]">
+        <div>
+          <h3 className="text-[15px] font-semibold tracking-[-0.01em]">Transactions</h3>
+          <p className="text-[13px] text-muted-foreground">
+            {filteredAndSortedTransactions.length} shown
+          </p>
+        </div>
+      </div>
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-col gap-2 p-4 sm:flex-row sm:px-5">
         <div className="relative flex-1">
-          <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3 top-[11px] h-4 w-4 text-faint" />
           <Input
             placeholder="Search transactions..."
             value={searchTerm}
@@ -221,10 +230,10 @@ export function TransactionTable({ transactions }) {
               setSearchTerm(e.target.value);
               setCurrentPage(1);
             }}
-            className="pl-8"
+            className="pl-9"
           />
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Select
             value={typeFilter}
             onValueChange={(value) => {
@@ -248,7 +257,7 @@ export function TransactionTable({ transactions }) {
               setCurrentPage(1);
             }}
           >
-            <SelectTrigger className="w-[130px]">
+            <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="All Transactions" />
             </SelectTrigger>
             <SelectContent>
@@ -265,7 +274,7 @@ export function TransactionTable({ transactions }) {
                 size="sm"
                 onClick={handleBulkDelete}
               >
-                <Trash className="h-4 w-4 mr-2" />
+                <Trash className="h-4 w-4" />
                 Delete Selected ({selectedIds.length})
               </Button>
             </div>
@@ -285,12 +294,13 @@ export function TransactionTable({ transactions }) {
       </div>
 
       {/* Transactions Table */}
-      <div className="rounded-md border">
+      <div className="border-t">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[50px]">
+              <TableHead className="w-[50px] pl-5">
                 <Checkbox
+                  aria-label="Select all on this page"
                   checked={
                     selectedIds.length === paginatedTransactions.length &&
                     paginatedTransactions.length > 0
@@ -350,7 +360,7 @@ export function TransactionTable({ transactions }) {
               <TableRow>
                 <TableCell
                   colSpan={7}
-                  className="text-center text-muted-foreground"
+                  className="py-10 text-center text-muted-foreground"
                 >
                   No transactions found
                 </TableCell>
@@ -358,35 +368,37 @@ export function TransactionTable({ transactions }) {
             ) : (
               paginatedTransactions.map((transaction) => (
                 <TableRow key={transaction.id}>
-                  <TableCell>
+                  <TableCell className="pl-5">
                     <Checkbox
+                      aria-label="Select transaction"
                       checked={selectedIds.includes(transaction.id)}
                       onCheckedChange={() => handleSelect(transaction.id)}
                     />
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="text-muted-foreground">
                     {format(new Date(transaction.date), "PP")}
                   </TableCell>
-                  <TableCell>{transaction.description}</TableCell>
-                  <TableCell className="capitalize">
-                    <span
-                      style={{
-                        background: categoryColor(transaction.category),
-                      }}
-                      className="px-2 py-1 rounded text-white text-sm"
-                    >
+                  <TableCell className="max-w-[280px] truncate font-medium">
+                    {transaction.description}
+                  </TableCell>
+                  <TableCell>
+                    <span className="inline-flex items-center gap-2">
+                      <CategoryTile
+                        category={transaction.category}
+                        className="size-7 rounded-lg [&_svg]:size-3.5"
+                      />
                       {categoryName(transaction.category)}
                     </span>
                   </TableCell>
                   <TableCell
                     className={cn(
-                      "text-right font-medium",
+                      "text-right font-semibold",
                       transaction.type === "EXPENSE"
-                        ? "text-red-500"
-                        : "text-green-500"
+                        ? "text-foreground"
+                        : "text-pos"
                     )}
                   >
-                    {transaction.type === "EXPENSE" ? "-" : "+"}
+                    {transaction.type === "EXPENSE" ? "−" : "+"}
                     {formatMoney(transaction.amount)}
                   </TableCell>
                   <TableCell>
@@ -394,10 +406,7 @@ export function TransactionTable({ transactions }) {
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger>
-                            <Badge
-                              variant="secondary"
-                              className="gap-1 bg-purple-100 text-purple-700 hover:bg-purple-200"
-                            >
+                            <Badge variant="brand" className="gap-1">
                               <RefreshCw className="h-3 w-3" />
                               {
                                 RECURRING_INTERVALS[
@@ -420,7 +429,7 @@ export function TransactionTable({ transactions }) {
                         </Tooltip>
                       </TooltipProvider>
                     ) : (
-                      <Badge variant="outline" className="gap-1">
+                      <Badge variant="muted" className="gap-1">
                         <Clock className="h-3 w-3" />
                         One-time
                       </Badge>
@@ -429,7 +438,11 @@ export function TransactionTable({ transactions }) {
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
+                        <Button
+                          variant="ghost"
+                          className="h-8 w-8 p-0"
+                          aria-label="Transaction actions"
+                        >
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>
@@ -462,7 +475,7 @@ export function TransactionTable({ transactions }) {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-2 border-t px-5 py-3">
           <Button
             variant="outline"
             size="icon"
@@ -471,7 +484,7 @@ export function TransactionTable({ transactions }) {
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <span className="text-sm">
+          <span className="text-sm text-muted-foreground">
             Page {currentPage} of {totalPages}
           </span>
           <Button

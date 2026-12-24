@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { formatMoney } from "@/lib/format";
-import { categoryName, categoryColor } from "@/data/categories";
+import { categoryName } from "@/data/categories";
 import { getMyAnalytics } from "@/actions/split/analytics";
 
 const MONTH_LABEL = new Intl.DateTimeFormat("en", { month: "short", year: "numeric" });
@@ -62,7 +62,7 @@ export default async function SplitAnalyticsPage() {
   return (
     <div className="space-y-6">
       {availableCurrencies.length > 1 && (
-        <p className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p className="flex items-center gap-2 rounded-lg border border-warn-border bg-warn-soft px-3 py-2 text-sm text-warn">
           <AlertTriangle className="h-4 w-4 shrink-0" />
           Your shared expenses span {availableCurrencies.join(", ")}. Showing{" "}
           {currency} only — amounts in different currencies are never added
@@ -105,7 +105,7 @@ export default async function SplitAnalyticsPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">By category</CardTitle>
+            <CardTitle>By category</CardTitle>
             <CardDescription>Where your shared spending goes.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -117,12 +117,11 @@ export default async function SplitAnalyticsPage() {
                     {formatMoney(row.amount, currency)}
                   </span>
                 </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className="h-2 overflow-hidden rounded-full bg-grid">
                   <div
-                    className="h-full rounded-full"
+                    className="h-full rounded-full bg-brand"
                     style={{
                       width: `${maxCategory ? (row.amount / maxCategory) * 100 : 0}%`,
-                      backgroundColor: categoryColor(row.category),
                     }}
                   />
                 </div>
@@ -133,7 +132,7 @@ export default async function SplitAnalyticsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Over time</CardTitle>
+            <CardTitle>Over time</CardTitle>
             <CardDescription>Spending by month.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -145,9 +144,9 @@ export default async function SplitAnalyticsPage() {
                     {formatMoney(row.amount, currency)}
                   </span>
                 </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className="h-2 overflow-hidden rounded-full bg-grid">
                   <div
-                    className="h-full rounded-full bg-purple-600"
+                    className="h-full rounded-full bg-brand"
                     style={{
                       width: `${maxPeriod ? (row.amount / maxPeriod) * 100 : 0}%`,
                     }}
@@ -165,13 +164,13 @@ export default async function SplitAnalyticsPage() {
 function StatCard({ icon: Icon, label, value, hint, tone }) {
   return (
     <Card>
-      <CardContent className="space-y-1 pt-6">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Icon className="h-3.5 w-3.5" />
+      <CardContent className="space-y-1">
+        <div className="flex items-center gap-2 text-[13px] font-medium text-muted-foreground">
+          <Icon className="h-[15px] w-[15px]" />
           {label}
         </div>
         <p
-          className={`text-xl font-bold ${tone === "green" ? "text-green-600" : ""}`}
+          className={`pt-1 text-[22px] font-bold tracking-[-0.02em] md:text-[26px] ${tone === "green" ? "text-pos" : ""}`}
         >
           {value}
         </p>

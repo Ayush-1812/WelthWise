@@ -58,7 +58,7 @@ export function AddFriend({ onChanged }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Add a friend</CardTitle>
+        <CardTitle>Add a friend</CardTitle>
         <CardDescription>
           Search by the exact email address they signed up with.
         </CardDescription>
@@ -66,13 +66,13 @@ export function AddFriend({ onChanged }) {
       <CardContent className="space-y-4">
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="relative flex-1">
-            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-[11px] h-4 w-4 text-faint" />
             <Input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="friend@example.com"
-              className="pl-8"
+              className="pl-9"
               aria-label="Friend's email address"
             />
           </div>
@@ -113,9 +113,9 @@ export function AddFriend({ onChanged }) {
                 onClick={() => handleAdd(user.id)}
               >
                 {sending ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <Icon className="mr-2 h-4 w-4" />
+                  <Icon className="h-4 w-4" />
                 )}
                 {ui.label}
               </Button>

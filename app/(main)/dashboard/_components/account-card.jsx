@@ -1,16 +1,11 @@
 "use client";
 
-import { ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { ArrowUpRight, ArrowDownRight, Star } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { useEffect } from "react";
 import useFetch from "@/hooks/use-fetch";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { updateDefaultAccount } from "@/actions/account";
@@ -56,34 +51,40 @@ export function AccountCard({ account }) {
   }, [error]);
 
   return (
-    <Card className="hover:shadow-md transition-shadow group relative">
-      <Link href={`/account/${id}`}>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium capitalize">
-            {name}
-          </CardTitle>
+    <Card className="group relative gap-0 py-0 transition-colors hover:border-border-strong">
+      <Link href={`/account/${id}`} className="block px-5 py-[18px]">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="truncate font-semibold capitalize">{name}</span>
+            {isDefault && (
+              <Badge variant="brand">
+                <Star className="fill-current" />
+                Default
+              </Badge>
+            )}
+          </div>
           <Switch
             checked={isDefault}
             onClick={handleDefaultChange}
             disabled={updateDefaultLoading}
+            aria-label={isDefault ? "Default account" : "Make default account"}
+            title={isDefault ? "Default account" : "Make default"}
           />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{formatMoney(balance)}</div>
-          <p className="text-xs text-muted-foreground">
-            {type.charAt(0) + type.slice(1).toLowerCase()} Account
-          </p>
-        </CardContent>
-        <CardFooter className="flex justify-between text-sm text-muted-foreground">
-          <div className="flex items-center">
-            <ArrowUpRight className="mr-1 h-4 w-4 text-green-500" />
+        </div>
+        <div className="mb-3 mt-2.5 text-[22px] font-bold tracking-[-0.02em]">
+          {formatMoney(balance)}
+        </div>
+        <div className="flex flex-wrap items-center gap-4 text-[12.5px] text-muted-foreground">
+          <span>{type.charAt(0) + type.slice(1).toLowerCase()} Account</span>
+          <span className="inline-flex items-center gap-1 text-pos">
+            <ArrowUpRight className="h-3.5 w-3.5" />
             Income
-          </div>
-          <div className="flex items-center">
-            <ArrowDownRight className="mr-1 h-4 w-4 text-red-500" />
+          </span>
+          <span className="inline-flex items-center gap-1 text-neg">
+            <ArrowDownRight className="h-3.5 w-3.5" />
             Expense
-          </div>
-        </CardFooter>
+          </span>
+        </div>
       </Link>
     </Card>
   );

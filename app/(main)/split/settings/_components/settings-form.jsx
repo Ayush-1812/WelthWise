@@ -62,7 +62,7 @@ export function SplitSettingsForm({ settings }) {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Currency</CardTitle>
+          <CardTitle>Currency</CardTitle>
           <CardDescription>
             Used for new expenses and to decide which currency your balances are
             shown in. Amounts in different currencies are always tracked
@@ -87,7 +87,7 @@ export function SplitSettingsForm({ settings }) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Default split method</CardTitle>
+          <CardTitle>Default split method</CardTitle>
           <CardDescription>
             Preselected when you add an expense. You can still change it per
             expense.
@@ -111,7 +111,7 @@ export function SplitSettingsForm({ settings }) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Email notifications</CardTitle>
+          <CardTitle>Email notifications</CardTitle>
           <CardDescription>
             Send an email when someone adds an expense, settles up, or invites
             you. In-app notifications keep working either way.
@@ -138,12 +138,12 @@ export function SplitSettingsForm({ settings }) {
         <Button onClick={save} disabled={!dirty || loading}>
           {loading ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
               Saving
             </>
           ) : (
             <>
-              <Save className="mr-2 h-4 w-4" />
+              <Save className="h-4 w-4" />
               Save changes
             </>
           )}

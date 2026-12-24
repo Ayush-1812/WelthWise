@@ -1,7 +1,8 @@
 import React from "react";
+import { PageContainer } from "@/components/layout/page-header";
 
 const MainLayout = ({ children }) => {
-  return <div className="container mx-auto my-32">{children}</div>;
+  return <PageContainer>{children}</PageContainer>;
 };
 
 export default MainLayout;

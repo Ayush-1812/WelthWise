@@ -27,7 +27,7 @@ export function SimplifyDebts({ data }) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Settle up</CardTitle>
+          <CardTitle>Settle up</CardTitle>
           <CardDescription>Everyone in this group is square.</CardDescription>
         </CardHeader>
       </Card>
@@ -37,8 +37,8 @@ export function SimplifyDebts({ data }) {
   // A plan that changed someone's position would be a bug; say so loudly.
   if (!verified) {
     return (
-      <Card className="border-red-200">
-        <CardContent className="flex items-start gap-2 pt-6 text-sm text-red-700">
+      <Card className="border-neg/30">
+        <CardContent className="flex items-start gap-2 text-sm text-neg">
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
           The simplified plan did not preserve everyone&apos;s balance, so it is
           not being shown. The group ledger may be inconsistent.
@@ -54,9 +54,9 @@ export function SimplifyDebts({ data }) {
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2">
               {comparison.worthwhile && (
-                <Sparkles className="h-4 w-4 text-purple-600" />
+                <Sparkles className="h-4 w-4 text-brand-text" />
               )}
               {comparison.worthwhile ? "Simplified settle up" : "Who pays whom"}
             </CardTitle>
@@ -88,7 +88,7 @@ export function SimplifyDebts({ data }) {
             <div
               key={`${row.from?.id}-${row.to?.id}-${index}`}
               className={`flex items-center justify-between gap-3 rounded-lg border p-3 ${
-                fromMe || toMe ? "border-purple-200 bg-purple-50/50" : ""
+                fromMe || toMe ? "border-brand/40 bg-brand-soft" : ""
               }`}
             >
               <div className="flex min-w-0 items-center gap-2">

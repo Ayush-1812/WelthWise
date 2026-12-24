@@ -84,28 +84,31 @@ export function NotificationBell({ initialUnread = 0 }) {
         <Button
           variant="outline"
           size="icon"
-          className="relative"
+          className="relative text-muted-foreground hover:text-foreground"
           aria-label={
             badge ? `Notifications, ${unread} unread` : "Notifications"
           }
         >
-          <Bell size={18} />
+          <Bell className="size-[17px]" />
           {badge && (
-            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-purple-600 px-1 text-[10px] font-semibold text-white">
+            <span className="absolute -right-[5px] -top-[5px] flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-background bg-brand px-1 text-[10.5px] font-bold text-on-brand">
               {badge}
             </span>
           )}
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-80 p-0">
-        <div className="flex items-center justify-between border-b px-3 py-2">
-          <span className="text-sm font-medium">Notifications</span>
+      <DropdownMenuContent
+        align="end"
+        className="w-[380px] max-w-[calc(100vw-24px)] overflow-hidden rounded-[14px] p-0"
+      >
+        <div className="flex items-center justify-between border-b px-4 py-3.5">
+          <span className="text-sm font-semibold">Notifications</span>
           {unread > 0 && (
             <button
               type="button"
               onClick={handleMarkAll}
-              className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+              className="flex cursor-pointer items-center gap-1 text-[13px] font-semibold text-brand-text hover:underline"
             >
               <CheckCheck className="h-3 w-3" />
               Mark all read
@@ -129,29 +132,35 @@ export function NotificationBell({ initialUnread = 0 }) {
                   <Link
                     href={n.linkUrl || "/split"}
                     onClick={() => handleClick(n)}
-                    className={cn(
-                      "block px-3 py-2.5 transition-colors hover:bg-muted/50",
-                      !n.isRead && "bg-purple-50/60"
-                    )}
+                    className="flex gap-3 px-4 py-3 transition-colors hover:bg-accent"
                   >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "mt-1.5 size-2 shrink-0 rounded-full",
+                        !n.isRead ? "bg-brand" : "bg-transparent"
+                      )}
+                    />
+                    <span className="min-w-0">
                     <p
                       className={cn(
-                        "text-sm leading-snug",
+                        "text-[13.5px] leading-snug",
                         !n.isRead && "font-medium"
                       )}
                     >
                       {n.title}
                     </p>
                     {n.body && (
-                      <p className="mt-0.5 text-xs text-muted-foreground">
+                      <p className="mt-0.5 text-[12.5px] text-muted-foreground">
                         {n.body}
                       </p>
                     )}
-                    <p className="mt-1 text-[11px] text-muted-foreground">
+                    <p className="mt-1 text-[11.5px] text-faint">
                       {formatDistanceToNow(new Date(n.createdAt), {
                         addSuffix: true,
                       })}
                     </p>
+                    </span>
                   </Link>
                 </li>
               ))}

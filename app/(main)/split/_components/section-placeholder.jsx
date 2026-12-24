@@ -13,7 +13,7 @@ export function SectionPlaceholder({ title, description, module: moduleName }) {
   return (
     <Card className="border-dashed">
       <CardContent className="flex flex-col items-center justify-center gap-3 py-16 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+        <div className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-surface-2">
           <Construction className="h-6 w-6 text-muted-foreground" />
         </div>
         <div className="space-y-1">

@@ -31,12 +31,12 @@ export function ExpenseFilters({ options, value, onChange, onClear, busy }) {
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
         <div className="relative min-w-[200px] flex-1">
-          <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3 top-[11px] h-4 w-4 text-faint" />
           <Input
             value={value.q ?? ""}
             onChange={(e) => set({ q: e.target.value })}
             placeholder="Search description or notes..."
-            className="pl-8"
+            className="pl-9"
             aria-label="Search shared expenses"
           />
         </div>
@@ -47,10 +47,10 @@ export function ExpenseFilters({ options, value, onChange, onClear, busy }) {
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
         >
-          <SlidersHorizontal className="mr-2 h-4 w-4" />
+          <SlidersHorizontal className="h-4 w-4" />
           Filters
           {count > 0 && (
-            <Badge variant="secondary" className="ml-2">
+            <Badge variant="brand" className="ml-1">
               {count}
             </Badge>
           )}
@@ -58,16 +58,16 @@ export function ExpenseFilters({ options, value, onChange, onClear, busy }) {
 
         {count > 0 && (
           <Button type="button" variant="ghost" onClick={onClear} disabled={busy}>
-            <X className="mr-2 h-4 w-4" />
+            <X className="h-4 w-4" />
             Clear
           </Button>
         )}
       </div>
 
       {expanded && (
-        <div className="grid gap-3 rounded-lg border p-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 rounded-lg border bg-card p-4 shadow-card sm:grid-cols-2 lg:grid-cols-3">
           <label className="space-y-1">
-            <span className="text-xs font-medium text-muted-foreground">Group</span>
+            <span className="text-[13px] font-medium text-text-2">Group</span>
             <Select
               value={toSelect(value.groupId)}
               onValueChange={(v) => set({ groupId: fromSelect(v) })}
@@ -87,7 +87,7 @@ export function ExpenseFilters({ options, value, onChange, onClear, busy }) {
           </label>
 
           <label className="space-y-1">
-            <span className="text-xs font-medium text-muted-foreground">Person</span>
+            <span className="text-[13px] font-medium text-text-2">Person</span>
             <Select
               value={toSelect(value.personId)}
               onValueChange={(v) => set({ personId: fromSelect(v) })}
@@ -107,7 +107,7 @@ export function ExpenseFilters({ options, value, onChange, onClear, busy }) {
           </label>
 
           <label className="space-y-1">
-            <span className="text-xs font-medium text-muted-foreground">Category</span>
+            <span className="text-[13px] font-medium text-text-2">Category</span>
             <Select
               value={toSelect(value.category)}
               onValueChange={(v) => set({ category: fromSelect(v) })}
@@ -127,7 +127,7 @@ export function ExpenseFilters({ options, value, onChange, onClear, busy }) {
           </label>
 
           <label className="space-y-1">
-            <span className="text-xs font-medium text-muted-foreground">From</span>
+            <span className="text-[13px] font-medium text-text-2">From</span>
             <Input
               type="date"
               value={value.from ?? ""}
@@ -136,7 +136,7 @@ export function ExpenseFilters({ options, value, onChange, onClear, busy }) {
           </label>
 
           <label className="space-y-1">
-            <span className="text-xs font-medium text-muted-foreground">To</span>
+            <span className="text-[13px] font-medium text-text-2">To</span>
             <Input
               type="date"
               value={value.to ?? ""}
@@ -146,7 +146,7 @@ export function ExpenseFilters({ options, value, onChange, onClear, busy }) {
 
           <div className="grid grid-cols-2 gap-2">
             <label className="space-y-1">
-              <span className="text-xs font-medium text-muted-foreground">Min amount</span>
+              <span className="text-[13px] font-medium text-text-2">Min amount</span>
               <Input
                 type="number"
                 min="0"
@@ -158,7 +158,7 @@ export function ExpenseFilters({ options, value, onChange, onClear, busy }) {
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-medium text-muted-foreground">Max amount</span>
+              <span className="text-[13px] font-medium text-text-2">Max amount</span>
               <Input
                 type="number"
                 min="0"

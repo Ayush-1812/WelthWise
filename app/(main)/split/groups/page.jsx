@@ -19,14 +19,14 @@ export default async function SplitGroupsPage() {
   const friends = friendsResult.success ? friendsResult.data : [];
 
   return (
-    <div className="space-y-8">
-      <div className="flex items-center justify-between gap-4">
+    <div className="space-y-6">
+      <div className="-mt-2 flex items-center justify-between gap-4">
         <p className="text-sm text-muted-foreground">
           {active.length} active {active.length === 1 ? "group" : "groups"}
         </p>
         <CreateGroupDrawer friends={friends}>
           <Button>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="h-4 w-4" />
             New group
           </Button>
         </CreateGroupDrawer>
@@ -35,7 +35,7 @@ export default async function SplitGroupsPage() {
       {active.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center gap-3 py-16 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+            <div className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-surface-2">
               <UsersRound className="h-6 w-6 text-muted-foreground" />
             </div>
             <div className="space-y-1">
@@ -47,7 +47,7 @@ export default async function SplitGroupsPage() {
             </div>
             <CreateGroupDrawer friends={friends}>
               <Button variant="outline">
-                <Plus className="mr-2 h-4 w-4" />
+                <Plus className="h-4 w-4" />
                 Create your first group
               </Button>
             </CreateGroupDrawer>
@@ -63,7 +63,7 @@ export default async function SplitGroupsPage() {
 
       {archived.length > 0 && (
         <div>
-          <h2 className="mb-4 text-sm font-semibold text-muted-foreground">
+          <h2 className="list-label mb-3">
             Archived ({archived.length})
           </h2>
           <div className="grid gap-4 opacity-60 sm:grid-cols-2 lg:grid-cols-3">

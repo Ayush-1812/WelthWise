@@ -42,12 +42,12 @@ export function JoinGroupButton({ token, groupId, alreadyMember }) {
     <Button className="w-full" onClick={() => runJoin(token)} disabled={loading}>
       {loading ? (
         <>
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          <Loader2 className="h-4 w-4 animate-spin" />
           Joining
         </>
       ) : (
         <>
-          <UserPlus className="mr-2 h-4 w-4" />
+          <UserPlus className="h-4 w-4" />
           Join group
         </>
       )}

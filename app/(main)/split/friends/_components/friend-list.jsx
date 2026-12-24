@@ -21,7 +21,7 @@ function BalanceLabel({ netBalance, currency }) {
   return (
     <span
       className={`text-sm font-medium ${
-        owesYou ? "text-green-600" : "text-red-600"
+        owesYou ? "text-pos" : "text-neg"
       }`}
     >
       {owesYou ? "owes you " : "you owe "}
@@ -54,7 +54,7 @@ export function FriendList({ friends = [], onChanged }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">
+        <CardTitle>
           Friends {friends.length > 0 && `(${friends.length})`}
         </CardTitle>
         <CardDescription>
@@ -64,7 +64,7 @@ export function FriendList({ friends = [], onChanged }) {
       <CardContent>
         {friends.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-10 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+            <div className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-surface-2">
               <Users className="h-6 w-6 text-muted-foreground" />
             </div>
             <p className="font-medium">No friends yet</p>

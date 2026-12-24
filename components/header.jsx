@@ -1,84 +1,50 @@
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
-import Link from "next/link";
-import Image from "next/image";
-import {PenBox, LayoutDashboard, Users } from "lucide-react";
-import { Button } from "./ui/button";
-import {checkUser} from "@/lib/checkUser"
+import { auth } from "@clerk/nextjs/server";
+import { checkUser } from "@/lib/checkUser";
 import { getUnreadCount } from "@/actions/split/notifications";
-import { NotificationBell } from "./notification-bell";
+import { getUserAccounts } from "@/actions/dashboard";
+import { SiteChrome } from "./layout/site-chrome";
 
-const Header = async () => {
+/**
+ * Loads what the page frame needs on the server, then hands it to the client
+ * frame that picks the public top bar or the signed-in sidebar.
+ */
+const Header = async ({ children }) => {
   await checkUser();
 
   // getUnreadCount never throws - the header must not break because
   // notifications are unavailable.
   const unread = await getUnreadCount();
   const unreadCount = unread.success ? unread.data.count : 0;
+
+  // The sidebar lists the user's accounts. Like the two calls above, this must
+  // never throw: getUserAccounts throws when there is no session or the
+  // database cannot be reached, and a throw here would take down every page
+  // (including the landing page) instead of just leaving the list empty.
+  const accounts = await loadSidebarAccounts();
+
   return (
-    <div className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b">
-      <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/">
-          <Image
-            src="/logo.png"
-            alt="Welth Logo"
-            width={200}
-            height={60}
-            className="h-12 w-auto object-contain"
-          />
-        </Link>
-        <div className="flex items-center space-x-4">
-        
-        <SignedIn>
-          <Link
-              href={"/dashboard"}
-              className="text-gray-600 hover:text-blue-600 flex items-center gap-2"
-            >
-              <Button variant="outline">
-                <LayoutDashboard size={18} />
-                <span className="hidden md:inline">Dashboard</span>
-              </Button>
-            </Link>
-            <Link
-              href={"/split"}
-              className="text-gray-600 hover:text-blue-600 flex items-center gap-2"
-            >
-              <Button variant="outline">
-                <Users size={18} />
-                <span className="hidden md:inline">Split Expenses</span>
-              </Button>
-            </Link>
-            <Link href={"/transaction/create"}>
-              <Button >
-                <PenBox size={18} />
-                <span className="hidden md:inline">Add Transaction</span>
-              </Button>
-            </Link>
-        </SignedIn>
-
-
-
-        <SignedOut>
-          <SignInButton forceRedirectUrl="/dashboard">
-            <Button variant="outline">Login</Button>
-          </SignInButton>
-        </SignedOut>
-
-        <SignedIn>
-          <NotificationBell initialUnread={unreadCount} />
-        </SignedIn>
-
-        <SignedIn>
-          <UserButton
-          appearance={{
-                elements: {
-                  avatarBox: "w-10 h-10",
-                },
-              }} />
-        </SignedIn>
-        </div>
-      </nav>
-    </div>
+    <SiteChrome accounts={accounts} unreadCount={unreadCount}>
+      {children}
+    </SiteChrome>
   );
 };
+
+async function loadSidebarAccounts() {
+  try {
+    const { userId } = await auth();
+    if (!userId) return [];
+
+    const accounts = await getUserAccounts();
+    return accounts.map(({ id, name, balance, isDefault }) => ({
+      id,
+      name,
+      balance,
+      isDefault,
+    }));
+  } catch (error) {
+    console.error("[header] Could not load sidebar accounts:", error.message);
+    return [];
+  }
+}
 
 export default Header;

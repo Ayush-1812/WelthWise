@@ -1,5 +1,11 @@
-import { BarLoader } from "react-spinners";
+import { PageLoading } from "@/components/layout/page-loading";
 
+/**
+ * Shared fallback for every /split/* route.
+ *
+ * Balance pages derive their numbers from the whole ledger on each request, so
+ * they are the slowest reads in the app and the ones that most need a skeleton.
+ */
 export default function SplitLoading() {
-  return <BarLoader className="mt-4" width={"100%"} color="#9333ea" />;
+  return <PageLoading label="Loading split expenses" />;
 }

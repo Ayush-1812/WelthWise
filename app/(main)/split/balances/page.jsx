@@ -13,6 +13,7 @@ import { DEFAULT_CURRENCY } from "@/lib/split/currency";
 import { getMyBalanceSummary } from "@/actions/split/balances";
 
 import { FriendAvatar } from "../friends/_components/friend-avatar";
+import { StatCard } from "@/components/stat-card";
 
 export default async function SplitBalancesPage() {
   const result = await getMyBalanceSummary();
@@ -31,44 +32,27 @@ export default async function SplitBalancesPage() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">You owe</p>
-            <p className="text-2xl font-bold text-red-600">
-              {formatMoney(totals.youOwe, currency)}
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Owed to you</p>
-            <p className="text-2xl font-bold text-green-600">
-              {formatMoney(totals.owedToYou, currency)}
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Net</p>
-            <p
-              className={`text-2xl font-bold ${
-                totals.net > 0
-                  ? "text-green-600"
-                  : totals.net < 0
-                    ? "text-red-600"
-                    : "text-muted-foreground"
-              }`}
-            >
-              {formatMoney(Math.abs(totals.net), currency)}
-            </p>
-          </CardContent>
-        </Card>
+        <StatCard
+          label="You owe"
+          value={formatMoney(totals.youOwe, currency)}
+          tone={totals.youOwe > 0 ? "neg" : "muted"}
+        />
+        <StatCard
+          label="Owed to you"
+          value={formatMoney(totals.owedToYou, currency)}
+          tone={totals.owedToYou > 0 ? "pos" : "muted"}
+        />
+        <StatCard
+          label="Net"
+          value={formatMoney(Math.abs(totals.net), currency)}
+          tone={totals.net > 0 ? "pos" : totals.net < 0 ? "neg" : "muted"}
+        />
       </div>
 
       {people.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center gap-3 py-16 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+            <div className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-surface-2">
               <Scale className="h-6 w-6 text-muted-foreground" />
             </div>
             <div className="space-y-1">
@@ -100,7 +84,7 @@ export default async function SplitBalancesPage() {
       {byGroup.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">By group</CardTitle>
+            <CardTitle>By group</CardTitle>
             <CardDescription>
               Your net position in each group. Every group also sums to zero
               across all of its members.
@@ -112,10 +96,13 @@ export default async function SplitBalancesPage() {
                 <li key={group.id}>
                   <Link
                     href={`/split/groups/${group.id}`}
-                    className="flex items-center justify-between gap-3 py-3"
+                    className="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 hover:bg-accent"
                   >
                     <span className="flex min-w-0 items-center gap-2">
-                      <span aria-hidden="true" className="text-lg">
+                      <span
+                        aria-hidden="true"
+                        className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-surface-2 text-base"
+                      >
                         {group.icon || "🧾"}
                       </span>
                       <span className="truncate text-sm font-medium">
@@ -124,7 +111,7 @@ export default async function SplitBalancesPage() {
                     </span>
                     <span
                       className={`shrink-0 text-sm font-semibold ${
-                        netBalance > 0 ? "text-green-600" : "text-red-600"
+                        netBalance > 0 ? "text-pos" : "text-neg"
                       }`}
                     >
                       {netBalance > 0 ? "+" : "-"}
@@ -145,7 +132,7 @@ function BalanceList({ title, description, entries, emptyText }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">
+        <CardTitle>
           {title} {entries.length > 0 && `(${entries.length})`}
         </CardTitle>
         <CardDescription>{description}</CardDescription>
@@ -161,7 +148,7 @@ function BalanceList({ title, description, entries, emptyText }) {
               <li key={user.id}>
                 <Link
                   href={`/split/balances/${user.id}`}
-                  className="flex items-center justify-between gap-3 py-3 transition-colors hover:bg-muted/40"
+                  className="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-accent"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <FriendAvatar user={user} />
@@ -177,7 +164,7 @@ function BalanceList({ title, description, entries, emptyText }) {
                   <span className="flex shrink-0 items-center gap-1">
                     <span
                       className={`text-sm font-semibold ${
-                        netBalance > 0 ? "text-green-600" : "text-red-600"
+                        netBalance > 0 ? "text-pos" : "text-neg"
                       }`}
                     >
                       {formatMoney(Math.abs(netBalance), currency)}

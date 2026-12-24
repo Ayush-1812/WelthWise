@@ -129,12 +129,12 @@ export function ItemizedEditor({
       >
         {scanning ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="h-4 w-4 animate-spin" />
             Reading receipt...
           </>
         ) : (
           <>
-            <Camera className="mr-2 h-4 w-4" />
+            <Camera className="h-4 w-4" />
             Scan receipt for items
           </>
         )}
@@ -187,8 +187,8 @@ export function ItemizedEditor({
                     className={cn(
                       "rounded-full border px-2.5 py-1 text-xs transition-colors",
                       on
-                        ? "border-purple-600 bg-purple-50 text-purple-700"
-                        : "text-muted-foreground hover:bg-muted"
+                        ? "border-brand bg-brand-soft text-brand-text"
+                        : "text-muted-foreground hover:bg-accent"
                     )}
                   >
                     {person.name || person.email}
@@ -216,7 +216,7 @@ export function ItemizedEditor({
         size="sm"
         onClick={() => onChange([...rows, emptyItem()])}
       >
-        <Plus className="mr-2 h-4 w-4" />
+        <Plus className="h-4 w-4" />
         Add item
       </Button>
 
@@ -225,8 +225,8 @@ export function ItemizedEditor({
           className={cn(
             "flex items-start gap-2 rounded-lg border p-3 text-sm",
             status.ok
-              ? "border-green-200 bg-green-50 text-green-700"
-              : "border-amber-200 bg-amber-50 text-amber-800"
+              ? "border-pos/30 bg-pos-soft text-pos"
+              : "border-warn-border bg-warn-soft text-warn"
           )}
         >
           {status.ok ? (

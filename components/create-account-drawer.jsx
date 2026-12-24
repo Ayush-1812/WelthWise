@@ -15,15 +15,9 @@ import {
   DrawerTitle,
   DrawerTrigger,
   DrawerClose,
+  DrawerDescription,
 } from "@/components/ui/drawer";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { createAccount } from "@/actions/dashboard";
 import { accountSchema } from "@/app/lib/schema";
@@ -76,57 +70,62 @@ export function CreateAccountDrawer({ children }) {
       <DrawerTrigger asChild>{children}</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Create New Account</DrawerTitle>
+          <DrawerTitle>Create new account</DrawerTitle>
+          <DrawerDescription>Add a bank account to track.</DrawerDescription>
         </DrawerHeader>
-        <div className="px-4 pb-4">
+        <div className="px-5 pb-5">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-2">
-              <label
-                htmlFor="name"
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-              >
-                Account Name
+            <div className="space-y-1.5">
+              <label htmlFor="name" className="text-[13px] font-medium text-text-2">
+                Account name
               </label>
               <Input
                 id="name"
-                placeholder="e.g., Main Checking"
+                placeholder="e.g. Main savings"
                 {...register("name")}
               />
               {errors.name && (
-                <p className="text-sm text-red-500">{errors.name.message}</p>
+                <p className="text-sm text-neg">{errors.name.message}</p>
               )}
             </div>
 
-            <div className="space-y-2">
-              <label
-                htmlFor="type"
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            <div className="space-y-1.5">
+              <span id="type-label" className="text-[13px] font-medium text-text-2">
+                Account type
+              </span>
+              <div
+                role="radiogroup"
+                aria-labelledby="type-label"
+                className="flex gap-0.5 rounded-[10px] border bg-surface-2 p-[3px]"
               >
-                Account Type
-              </label>
-              <Select
-                onValueChange={(value) => setValue("type", value)}
-                defaultValue={type}
-              >
-                <SelectTrigger id="type">
-                  <SelectValue placeholder="Select type" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="CURRENT">Current</SelectItem>
-                  <SelectItem value="SAVINGS">Savings</SelectItem>
-                </SelectContent>
-              </Select>
+                {[
+                  ["CURRENT", "Current"],
+                  ["SAVINGS", "Savings"],
+                ].map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    role="radio"
+                    aria-checked={type === value}
+                    onClick={() => setValue("type", value)}
+                    className={
+                      type === value
+                        ? "flex-1 cursor-pointer rounded-[7px] bg-card py-1.5 text-[13px] font-semibold text-foreground shadow-sm"
+                        : "flex-1 cursor-pointer rounded-[7px] py-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
+                    }
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
               {errors.type && (
-                <p className="text-sm text-red-500">{errors.type.message}</p>
+                <p className="text-sm text-neg">{errors.type.message}</p>
               )}
             </div>
 
-            <div className="space-y-2">
-              <label
-                htmlFor="balance"
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-              >
-                Initial Balance
+            <div className="space-y-1.5">
+              <label htmlFor="balance" className="text-[13px] font-medium text-text-2">
+                Initial balance
               </label>
               <Input
                 id="balance"
@@ -136,30 +135,30 @@ export function CreateAccountDrawer({ children }) {
                 {...register("balance")}
               />
               {errors.balance && (
-                <p className="text-sm text-red-500">{errors.balance.message}</p>
+                <p className="text-sm text-neg">{errors.balance.message}</p>
               )}
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex items-center justify-between gap-4 rounded-[10px] border px-4 py-3.5">
               <div className="space-y-0.5">
                 <label
                   htmlFor="isDefault"
-                  className="text-base font-medium cursor-pointer"
+                  className="block cursor-pointer text-sm font-semibold"
                 >
-                  Set as Default
+                  Set as default
                 </label>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-[12.5px] text-muted-foreground">
                   This account will be selected by default for transactions
                 </p>
               </div>
               <Switch
-  id="isDefault"
-  checked={isDefault} // use local constant
-  onCheckedChange={(checked) => setValue("isDefault", checked)}
-/>
+                id="isDefault"
+                checked={isDefault} // use local constant
+                onCheckedChange={(checked) => setValue("isDefault", checked)}
+              />
             </div>
 
-            <div className="flex gap-4 pt-4">
+            <div className="flex gap-2 border-t pt-4">
               <DrawerClose asChild>
                 <Button type="button" variant="outline" className="flex-1">
                   Cancel
@@ -172,11 +171,11 @@ export function CreateAccountDrawer({ children }) {
               >
                 {createAccountLoading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                     Creating...
                   </>
                 ) : (
-                  "Create Account"
+                  "Create account"
                 )}
               </Button>
             </div>

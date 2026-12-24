@@ -45,7 +45,7 @@ function MemberBalance({ netBalance, currency }) {
   const isOwed = netBalance > 0;
   return (
     <span
-      className={`text-sm font-medium ${isOwed ? "text-green-600" : "text-red-600"}`}
+      className={`text-sm font-medium ${isOwed ? "text-pos" : "text-neg"}`}
     >
       {isOwed ? "+" : "-"}
       {formatMoney(Math.abs(netBalance), currency)}
@@ -112,7 +112,7 @@ export function GroupMembers({ group, friends = [] }) {
       <CardHeader>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <CardTitle className="text-base">
+            <CardTitle>
               Members ({group.members.length})
             </CardTitle>
             <CardDescription>
@@ -126,7 +126,7 @@ export function GroupMembers({ group, friends = [] }) {
               onClick={() => setAdding((v) => !v)}
               disabled={busy}
             >
-              <UserPlus className="mr-2 h-4 w-4" />
+              <UserPlus className="h-4 w-4" />
               Add
             </Button>
           )}
@@ -159,7 +159,7 @@ export function GroupMembers({ group, friends = [] }) {
                           }
                           className={cn(
                             "flex w-full items-center justify-between gap-2 rounded-md p-2 text-left transition-colors",
-                            isSelected ? "bg-purple-50" : "hover:bg-muted"
+                            isSelected ? "bg-brand-soft" : "hover:bg-accent"
                           )}
                         >
                           <span className="flex min-w-0 items-center gap-2">
@@ -169,7 +169,7 @@ export function GroupMembers({ group, friends = [] }) {
                             </span>
                           </span>
                           {isSelected && (
-                            <Check className="h-4 w-4 shrink-0 text-purple-600" />
+                            <Check className="h-4 w-4 shrink-0 text-brand-text" />
                           )}
                         </button>
                       </li>
@@ -183,7 +183,7 @@ export function GroupMembers({ group, friends = [] }) {
                     disabled={busy || selected.length === 0}
                   >
                     {addLoading && (
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      <Loader2 className="h-4 w-4 animate-spin" />
                     )}
                     Add {selected.length > 0 && `(${selected.length})`}
                   </Button>

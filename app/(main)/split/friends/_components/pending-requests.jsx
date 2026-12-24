@@ -31,7 +31,7 @@ export function PendingRequests({ incoming = [], outgoing = [], onChanged }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Pending requests</CardTitle>
+        <CardTitle>Pending requests</CardTitle>
         <CardDescription>
           {incoming.length} waiting on you &middot; {outgoing.length} waiting on
           them

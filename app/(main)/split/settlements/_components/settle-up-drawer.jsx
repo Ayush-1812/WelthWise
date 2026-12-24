@@ -11,6 +11,7 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerHeader,
+  DrawerDescription,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
@@ -104,8 +105,9 @@ export function SettleUpDrawer({
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Settle up</DrawerTitle>
+          <DrawerDescription>Record a payment that already happened.</DrawerDescription>
         </DrawerHeader>
-        <div className="max-h-[70vh] overflow-y-auto px-4 pb-4">
+        <div className="px-5 pb-5">
           {targets.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted-foreground">
               You are settled up with everyone. Nothing to record.
@@ -113,7 +115,7 @@ export function SettleUpDrawer({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <span className="text-sm font-medium">Who</span>
+                <span className="text-[13px] font-medium text-text-2">Who</span>
                 <Select value={otherUserId} onValueChange={selectTarget}>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Choose a person" />
@@ -157,7 +159,7 @@ export function SettleUpDrawer({
               )}
 
               <div className="space-y-2">
-                <label htmlFor="settle-amount" className="text-sm font-medium">
+                <label htmlFor="settle-amount" className="text-[13px] font-medium text-text-2">
                   Amount
                 </label>
                 <Input
@@ -173,7 +175,7 @@ export function SettleUpDrawer({
                   required
                 />
                 {check.error && (
-                  <p className="text-sm text-red-600">{check.error}</p>
+                  <p className="text-sm text-neg">{check.error}</p>
                 )}
                 {check.ok && (
                   <p className="text-sm text-muted-foreground">
@@ -185,7 +187,7 @@ export function SettleUpDrawer({
               </div>
 
               <div className="space-y-2">
-                <span className="text-sm font-medium">How</span>
+                <span className="text-[13px] font-medium text-text-2">How</span>
                 <Select value={method} onValueChange={setMethod}>
                   <SelectTrigger className="w-full">
                     <SelectValue />
@@ -201,7 +203,7 @@ export function SettleUpDrawer({
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="settle-note" className="text-sm font-medium">
+                <label htmlFor="settle-note" className="text-[13px] font-medium text-text-2">
                   Note <span className="text-muted-foreground">(optional)</span>
                 </label>
                 <Input
@@ -213,7 +215,7 @@ export function SettleUpDrawer({
                 />
               </div>
 
-              <div className="flex gap-4 pt-2">
+              <div className="flex gap-2 border-t pt-4">
                 <DrawerClose asChild>
                   <Button type="button" variant="outline" className="flex-1">
                     Cancel
@@ -222,12 +224,12 @@ export function SettleUpDrawer({
                 <Button type="submit" className="flex-1" disabled={loading || !check.ok}>
                   {loading ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      <Loader2 className="h-4 w-4 animate-spin" />
                       Recording...
                     </>
                   ) : (
                     <>
-                      <HandCoins className="mr-2 h-4 w-4" />
+                      <HandCoins className="h-4 w-4" />
                       Record payment
                     </>
                   )}

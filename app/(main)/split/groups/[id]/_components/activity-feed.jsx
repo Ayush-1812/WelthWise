@@ -59,7 +59,7 @@ export function ActivityFeed({ groupId, initial }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">Activity</CardTitle>
+        <CardTitle>Activity</CardTitle>
         <CardDescription>
           Everything that has changed this group&apos;s ledger.
         </CardDescription>
@@ -79,7 +79,7 @@ export function ActivityFeed({ groupId, initial }) {
 
                 const body = (
                   <div className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-surface-2">
                       <Icon className="h-3.5 w-3.5 text-muted-foreground" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -99,7 +99,7 @@ export function ActivityFeed({ groupId, initial }) {
                     {linkable ? (
                       <Link
                         href={`/split/expenses/${item.expenseId}`}
-                        className="-mx-2 block rounded-md px-2 py-1 transition-colors hover:bg-muted/50"
+                        className="-mx-2 block rounded-md px-2 py-1 transition-colors hover:bg-accent"
                       >
                         {body}
                       </Link>
@@ -121,7 +121,7 @@ export function ActivityFeed({ groupId, initial }) {
               >
                 {loading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                     Loading...
                   </>
                 ) : (
