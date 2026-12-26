@@ -12,12 +12,6 @@ export async function getCurrentBudget(accountId) {
 
     const user = await ensureAppUser();
 
-    const budget = await db.budget.findFirst({
-      where: {
-        userId: user.id,
-      },
-    });
-
     // Get current month's expenses
     const currentDate = new Date();
     const startOfMonth = new Date(
@@ -31,22 +25,31 @@ export async function getCurrentBudget(accountId) {
       0
     );
 
-    const expenses = await db.transaction.aggregate({
-      where: {
-        userId: user.id,
-        // Money lent to others or moved in a settlement is not spending (M12).
-        isTransfer: false,
-        type: "EXPENSE",
-        date: {
-          gte: startOfMonth,
-          lte: endOfMonth,
+    // The budget row and the month's spending are independent reads, so they
+    // run together instead of one after the other.
+    const [budget, expenses] = await Promise.all([
+      db.budget.findFirst({
+        where: {
+          userId: user.id,
         },
-        accountId,
-      },
-      _sum: {
-        amount: true,
-      },
-    });
+      }),
+      db.transaction.aggregate({
+        where: {
+          userId: user.id,
+          // Money lent to others or moved in a settlement is not spending (M12).
+          isTransfer: false,
+          type: "EXPENSE",
+          date: {
+            gte: startOfMonth,
+            lte: endOfMonth,
+          },
+          accountId,
+        },
+        _sum: {
+          amount: true,
+        },
+      }),
+    ]);
 
     return {
       budget: budget ? { ...budget, amount: budget.amount.toNumber() } : null,

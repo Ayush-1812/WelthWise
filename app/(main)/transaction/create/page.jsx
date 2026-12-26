@@ -5,15 +5,15 @@ import { getTransaction } from "@/actions/transaction";
 import { PageHeader } from "@/components/layout/page-header";
 
 export default async function AddTransactionPage({ searchParams }) {
-  const accounts = await getUserAccounts();
   const params = await searchParams;
   const editId = params?.edit;
 
-  let initialData = null;
-  if (editId) {
-    const transaction = await getTransaction(editId);
-    initialData = transaction;
-  }
+  // The accounts and the transaction being edited don't depend on each other,
+  // so they load together.
+  const [accounts, initialData] = await Promise.all([
+    getUserAccounts(),
+    editId ? getTransaction(editId) : null,
+  ]);
 
   return (
     <div className="mx-auto max-w-3xl">
